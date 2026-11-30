@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { Bot, PieChart, Camera, Languages, HeartPulse, ArrowRight, Zap, Shield } from 'lucide-react';
-import AdContainer from '@/components/ads/AdContainer';
 
 export const metadata: Metadata = {
   title: 'Free AI Financial Tools | CostSmart',
@@ -107,10 +106,6 @@ export default function ToolsPage() {
         </div>
       </section>
 
-      {/* Ad */}
-      <div className="container mx-auto px-4 py-6 max-w-4xl">
-        <AdContainer slotId="1706594832" size="leaderboard" />
-      </div>
 
       {/* Tools Grid */}
       <div className="container mx-auto px-4 max-w-4xl pb-16 space-y-8">
@@ -156,8 +151,6 @@ export default function ToolsPage() {
           All calculator tools run locally in your browser. AI-powered tools (Document Scanner, Translator, Financial Health) send data to our secure cloud services for processing.
         </div>
 
-        {/* Bottom Ad */}
-        <AdContainer slotId="1475703853" size="rectangle" />
       </div>
     </div>
   );

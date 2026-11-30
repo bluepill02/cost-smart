@@ -2,7 +2,6 @@ import React, { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import HomeLoanCalculator from '@/components/calculators/loan/HomeLoanCalculator';
-import AdContainer from '@/components/ads/AdContainer';
 import RelatedTools from '@/components/layouts/RelatedTools';
 import { INDIAN_CITIES } from '@/lib/pseo-data/cities';
 
@@ -72,9 +71,6 @@ export default async function CityHomeLoanPage({ params }: { params: Promise<{ c
                     </p>
                 </div>
 
-                <div className="my-8">
-                    <AdContainer size="leaderboard" slotId="1475703853" />
-                </div>
             </div>
 
             <RelatedTools currentTool="loan" />

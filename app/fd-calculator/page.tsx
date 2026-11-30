@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
 import FDCalculator from '@/components/calculators/savings/FDCalculator';
-import AdContainer from '@/components/ads/AdContainer';
 import { Badge } from '@/components/ui/badge';
 import { Archive } from 'lucide-react';
 import CalculatorSchemaInjector from '@/components/seo/CalculatorSchemaInjector';
@@ -46,9 +45,6 @@ export default function GlobalFDCalculatorPage() {
                     <p>
                         CDs are ideal for money you do not need immediately. They typically offer higher interest rates than standard savings accounts in exchange for locking your money for a set term.
                     </p>
-                </div>
-                <div className="space-y-6">
-                    <AdContainer size="rectangle" />
                 </div>
             </div>
         </div>

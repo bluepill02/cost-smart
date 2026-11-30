@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
 import ImportForm from '@/components/calculators/ImportForm';
-import AdContainer from '@/components/ads/AdContainer';
 import CalculatorSchemaInjector from '@/components/seo/CalculatorSchemaInjector';
 import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
 
@@ -22,7 +21,6 @@ export default function ImportDutyPage() {
     return (
         <div className="container mx-auto px-4 py-12 max-w-5xl">
             <CalculatorSchemaInjector calculatorName="Import Duty Calculator" calculatorDescription="Estimate import duties, VAT, and total landed cost for international shipments." urlPath="/import-duty" calculatorType="business" />
-            <AdContainer className="mb-12" slotId="1475703853" />
 
             {/* Header */}
             <div className="text-center mb-12 space-y-4">

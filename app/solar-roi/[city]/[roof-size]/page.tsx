@@ -2,7 +2,6 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import SolarForm from '@/components/calculators/SolarForm';
-import AdContainer from '@/components/ads/AdContainer';
 import RelatedTools from '@/components/layouts/RelatedTools';
 import { getCityData } from '@/lib/solar-data';
 import { INDIAN_CITIES } from '@/lib/pseo-data/cities';
@@ -94,7 +93,6 @@ export default async function CombinatorialPage({ params }: { params: Promise<{ 
                                 </li>
                             </ul>
                         </div>
-                        <AdContainer size="rectangle" slotId="1475703853" />
                     </div>
                 </div>
             </div>

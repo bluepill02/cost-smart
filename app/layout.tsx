@@ -1,37 +1,17 @@
 import type { Metadata } from "next";
-import { Sora, DM_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import Script from "next/script";
-import AdContainer from '@/components/ads/AdContainer';
 import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
 import CookieConsent from "@/components/ui/CookieConsent";
 import BotpressLoader from "@/components/ui/BotpressLoader";
 import GoogleAnalyticsTracker from "@/components/analytics/GoogleAnalytics";
 import Providers from "@/components/providers/Providers";
-import SoftAdBlockMessage from "@/components/ads/SoftAdBlockMessage";
-import AdBlockWall from "@/components/ads/AdBlockWall";
 import FloatingChatWidget from "@/components/features/FloatingChatWidget";
 import ExitIntentPopup from "@/components/lead-capture/ExitIntentPopup";
 import FloatingBottomBar from "@/components/lead-capture/FloatingBottomBar";
 import { LeadCaptureProvider } from "@/components/lead-capture/LeadCaptureContext";
-
-// DM Sans — refined body font with excellent legibility
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  display: 'swap',
-  variable: '--font-dm-sans',
-  weight: ['400', '500', '600', '700'],
-});
-
-// Sora — geometric display font for headings
-const sora = Sora({
-  subsets: ["latin"],
-  display: 'swap',
-  variable: '--font-sora',
-  weight: ['600', '700', '800'],
-});
 
 export const metadata: Metadata = {
   title: "CostSmart | Free Financial Calculators — EMI, SIP & Tax",
@@ -80,13 +60,6 @@ export default function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="theme-color" content="#f8fafc" />
 
-        {/* AdSense - standard async tag (no data-nscript) */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4280161410958958"
-          crossOrigin="anonymous"
-        />
-
         {/* Organization Schema - Root level for brand recognition */}
         <Script
           id="organization-schema"
@@ -112,7 +85,7 @@ export default function RootLayout({
           {`function initApollo(){var n=Math.random().toString(36).substring(7),o=document.createElement("script");o.src="https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache="+n,o.async=!0,o.defer=!0,o.onload=function(){window.trackingFunctions.onLoad({appId:"69578e180e012c0019664915"})},document.head.appendChild(o)}initApollo();`}
         </Script>
       </head>
-      <body className={`${dmSans.variable} ${sora.variable} ${dmSans.className} min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased`}>
+      <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
@@ -127,22 +100,13 @@ export default function RootLayout({
         <Navbar />
         <GoogleAnalyticsTracker />
 
-        {/* No global sticky ad — ads placed contextually per page for better UX & CTR */}
 
         <main className="flex-1">
           {children}
         </main>
 
-        {/* Mid-page Ad - Safety Net */}
-        <div className="container mx-auto px-4 py-8">
-          <div className="max-w-4xl mx-auto">
-            <AdContainer slotId="1475703853" size="rectangle" />
-          </div>
-        </div>
 
         <Footer />
-        <SoftAdBlockMessage />
-        <AdBlockWall />
         {!process.env.NEXT_PUBLIC_BOTPRESS_BOT_URL && <FloatingChatWidget />}
         <LeadCaptureProvider>
           <ExitIntentPopup />
