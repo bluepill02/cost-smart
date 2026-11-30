@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
 import EmergencyFundCalculator from '@/components/calculators/savings/EmergencyFundCalculator';
-import AdContainer from '@/components/ads/AdContainer';
 import { Badge } from '@/components/ui/badge';
 import { ShieldAlert } from 'lucide-react';
 import CalculatorSchemaInjector from '@/components/seo/CalculatorSchemaInjector';
@@ -56,9 +55,6 @@ export default function EmergencyFundCalculatorPage() {
                     <p>
                         Do not chase returns here. Liquidity is king. Keep it in a High Yield Savings Account or a Sweep-in FD where you can access it instantly.
                     </p>
-                </div>
-                <div className="space-y-6">
-                    <AdContainer size="rectangle" />
                 </div>
             </div>
 

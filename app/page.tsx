@@ -4,13 +4,12 @@ import {
   Calculator, TrendingUp, Home, Briefcase, Sun, DollarSign,
   ArrowRight, Star, Shield, Zap, Users, BarChart3, Receipt,
   PiggyBank, Building, Globe, FileText, CheckCircle,
-  Ship, ShieldOff, MapPin,
 } from 'lucide-react';
-import AdContainer from '@/components/ads/AdContainer';
 import HeroSearch from '@/components/features/HeroSearch';
 import MiniSIPWidget from '@/components/features/MiniSIPWidget';
-import TestimonialsSection from '@/components/features/TestimonialsSection';
+import CustomCalculatorCallout from '@/components/services/CustomCalculatorCallout';
 import NewsletterInlineForm from '@/components/lead-capture/NewsletterInlineForm';
+import { DECISION_CALCULATORS } from '@/lib/decision-calculators';
 import { CANONICAL_DOMAIN, getCalculatorSchema } from '@/lib/seo-utils';
 import JsonLd from '@/components/seo/JsonLd';
 
@@ -135,53 +134,6 @@ const BLOG_POSTS = [
   { title: 'Snowball vs Avalanche Debt Method', href: '/blog/snowball-vs-avalanche', tag: 'Debt', tagColor: 'text-violet-700 bg-violet-50' },
   { title: 'How to Build a Retirement Corpus', href: '/blog/retirement-corpus-guide', tag: 'Retirement', tagColor: 'text-rose-700 bg-rose-50' },
   { title: 'PPF: The Complete Investor Guide', href: '/blog/ppf-guide', tag: 'Savings', tagColor: 'text-teal-700 bg-teal-50' },
-];
-
-const PARTNER_OFFERS = [
-  {
-    category: 'Investing',
-    title: 'Open Free Demat Account',
-    partner: 'Zerodha / Groww / INDmoney',
-    desc: 'Start investing in mutual funds & stocks with ₹0 commission. Takes 5 minutes.',
-    cta: 'Open Account Free',
-    icon: TrendingUp,
-    color: 'from-teal-500/10 to-emerald-500/10',
-    accent: 'text-teal-400 border-teal-500/30',
-    href: 'https://groww.in/?ref=costsmart',
-  },
-  {
-    category: 'Loans',
-    title: 'Check Home Loan Eligibility',
-    partner: 'HDFC / SBI / Bajaj',
-    desc: 'Best rates starting at 8.5% p.a. Instant eligibility check in 2 minutes.',
-    cta: 'Check Eligibility',
-    icon: Building,
-    color: 'from-blue-500/10 to-indigo-500/10',
-    accent: 'text-blue-400 border-blue-500/30',
-    href: 'https://www.bankbazaar.com/home-loan.html?utm_source=costsmart',
-  },
-  {
-    category: 'Savings',
-    title: 'Compare FD Rates',
-    partner: 'Top 20 Banks & NBFCs',
-    desc: 'Up to 7.5% interest on FDs. DICGC insured up to ₹5L. No lock-in NBFCs.',
-    cta: 'Compare Rates',
-    icon: PiggyBank,
-    color: 'from-violet-500/10 to-purple-500/10',
-    accent: 'text-violet-400 border-violet-500/30',
-    href: 'https://www.paisabazaar.com/fixed-deposit/?utm_source=costsmart',
-  },
-  {
-    category: 'Insurance',
-    title: 'Get Health Insurance Quote',
-    partner: 'Star Health / HDFC Ergo',
-    desc: 'Coverage from ₹6/day. Tax benefit under Section 80D. Family floater plans.',
-    cta: 'Get Free Quote',
-    icon: Shield,
-    color: 'from-orange-500/10 to-red-500/10',
-    accent: 'text-orange-400 border-orange-500/30',
-    href: 'https://www.policybazaar.com/health-insurance/?utm_source=costsmart',
-  },
 ];
 
 const colorMap: Record<string, { btn: string; badge: string }> = {
@@ -325,11 +277,25 @@ export default function HomePage() {
       </section>
 
       {/* ══════════════════════════════════════════════ */}
-      {/* Top Ad                                       */}
       {/* ══════════════════════════════════════════════ */}
-      <div className="container mx-auto px-4 py-6 max-w-4xl">
-        <AdContainer slotId="1475703853" size="leaderboard" />
-      </div>
+
+      <section aria-labelledby="new-decision-tools" className="bg-slate-50 px-4 pb-4 pt-8">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
+            <h2 id="new-decision-tools" className="text-2xl font-black tracking-tight text-slate-900">New: everyday decision calculators</h2>
+            <Link href="/calculators#everyday-decisions" className="text-sm font-semibold text-teal-800 hover:underline">See all calculators</Link>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {DECISION_CALCULATORS.map(tool => <li key={tool.slug}>
+              <Link href={`/tools/${tool.slug}`} className="group block h-full rounded-2xl border border-slate-200 bg-white p-5 hover:border-teal-700 focus-visible:outline-2 focus-visible:outline-teal-700">
+                <p className="text-xs font-bold uppercase tracking-wider text-teal-800">{tool.category}</p>
+                <p className="mt-2 font-bold text-slate-950 group-hover:underline">{tool.label}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{tool.description}</p>
+              </Link>
+            </li>)}
+          </ul>
+        </div>
+      </section>
 
       {/* ══════════════════════════════════════════════ */}
       {/* Calculator Categories Grid                   */}
@@ -344,16 +310,11 @@ export default function HomePage() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {CALCULATOR_CATEGORIES.map((cat, idx) => {
+            {CALCULATOR_CATEGORIES.map((cat) => {
               const Icon = cat.icon;
               const colors = colorMap[cat.color];
               return (
                 <div key={cat.title}>
-                  {idx === 3 && (
-                    <div className="md:col-span-2 lg:col-span-3 py-4">
-                      <AdContainer slotId="1475703853" size="leaderboard" />
-                    </div>
-                  )}
                   <div className={`bg-white border-2 ${cat.border} rounded-2xl overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-200 group h-full`}>
                     <div className={`bg-gradient-to-r ${cat.gradient} p-5 flex items-center gap-3`}>
                       <div className="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -390,98 +351,9 @@ export default function HomePage() {
       </section>
 
       {/* ══════════════════════════════════════════════ */}
-      {/* Testimonials / Social Proof                  */}
+      {/* Paid client work                              */}
       {/* ══════════════════════════════════════════════ */}
-      <TestimonialsSection />
-
-      {/* ══════════════════════════════════════════════ */}
-      {/* PRO VALUE PROP SECTION                       */}
-      {/* ══════════════════════════════════════════════ */}
-      <section className="bg-white py-16 px-4">
-        <div className="max-w-5xl mx-auto text-center">
-          <h2 className="text-2xl font-black text-slate-900 mb-2 tracking-tight">Do More With Pro</h2>
-          <p className="text-slate-500 text-sm mb-8">Upgrade for detailed reports, unlimited lookups, and premium features</p>
-
-          <div className="border-2 border-emerald-200 rounded-2xl p-8 bg-gradient-to-br from-emerald-50/50 to-white">
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 mb-8">
-              {[
-                { icon: FileText, label: 'PDF Report Export' },
-                { icon: Calculator, label: 'Unlimited Calculations' },
-                { icon: Sun, label: 'Rooftop Solar Analysis', sublabel: '30 lookups/day' },
-                { icon: MapPin, label: 'Neighborhood Score', sublabel: 'Full details' },
-                { icon: Ship, label: 'Landed Cost Reports', sublabel: 'Unlimited' },
-                { icon: ShieldOff, label: 'Ad-Free Experience' },
-              ].map(({ icon: Icon, label, sublabel }) => (
-                <div key={label} className="flex flex-col items-center gap-2 text-center">
-                  <div className="w-10 h-10 bg-emerald-100 rounded-xl flex items-center justify-center">
-                    <Icon className="w-5 h-5 text-emerald-600" />
-                  </div>
-                  <div className="text-sm font-semibold text-slate-800">{label}</div>
-                  {sublabel && <div className="text-xs text-slate-500">{sublabel}</div>}
-                </div>
-              ))}
-            </div>
-
-            <div className="text-2xl font-black text-emerald-600 mb-4">$4.99/month</div>
-            <Link
-              href="/pricing"
-              className="inline-flex items-center gap-2 bg-emerald-600 text-white rounded-full px-8 py-3 font-bold hover:bg-emerald-700 transition-colors"
-            >
-              Upgrade Now <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════ */}
-      {/* AFFILIATE PARTNERS SECTION (Revenue Engine)  */}
-      {/* ══════════════════════════════════════════════ */}
-      <section className="bg-[#0A0F1E] py-16 px-4 relative overflow-hidden">
-        <div
-          className="absolute inset-0 pointer-events-none opacity-30"
-          style={{
-            backgroundImage: 'radial-gradient(ellipse 60% 50% at 70% 50%, rgba(0,212,170,0.08) 0%, transparent 70%)',
-          }}
-        />
-        <div className="container mx-auto max-w-5xl relative">
-          <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 bg-[#00D4AA]/10 border border-[#00D4AA]/20 rounded-full px-3 py-1 text-[#00D4AA] text-xs font-bold uppercase tracking-widest mb-4">
-              Trusted Partners
-            </div>
-            <h2 className="text-2xl font-black text-white mb-2 tracking-tight">Ready to Take Action?</h2>
-            <p className="text-white/40 text-sm">Our vetted partners help you execute your financial plan</p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {PARTNER_OFFERS.map(offer => {
-              const Icon = offer.icon;
-              return (
-                <div
-                  key={offer.title}
-                  className={`relative bg-gradient-to-br ${offer.color} border ${offer.accent} rounded-2xl p-5 hover:scale-[1.02] transition-transform duration-200 overflow-hidden group`}
-                >
-                  <div className="text-[10px] font-bold text-white/30 uppercase tracking-widest mb-3">{offer.partner}</div>
-                  <div className={`w-8 h-8 bg-white/5 border ${offer.accent} rounded-xl flex items-center justify-center mb-3`}>
-                    <Icon className={`w-4 h-4 ${offer.accent.split(' ')[0]}`} />
-                  </div>
-                  <div className="font-bold text-white text-sm mb-2 leading-snug">{offer.title}</div>
-                  <p className="text-white/45 text-xs leading-relaxed mb-4">{offer.desc}</p>
-                  <a
-                    href={offer.href}
-                    rel="noopener noreferrer sponsored"
-                    className={`inline-flex items-center gap-1.5 text-xs font-bold ${offer.accent.split(' ')[0]} hover:opacity-80 transition-opacity`}
-                  >
-                    {offer.cta} <ArrowRight className="w-3 h-3" />
-                  </a>
-                </div>
-              );
-            })}
-          </div>
-          <p className="text-center text-white/20 text-xs mt-6">
-            * CostSmart may earn a referral commission. This does not influence our calculator results or editorial content.
-          </p>
-        </div>
-      </section>
+      <CustomCalculatorCallout />
 
       {/* ══════════════════════════════════════════════ */}
       {/* Compare Tools                                 */}
@@ -514,11 +386,7 @@ export default function HomePage() {
       </section>
 
       {/* ══════════════════════════════════════════════ */}
-      {/* Ad Break                                      */}
       {/* ══════════════════════════════════════════════ */}
-      <div className="container mx-auto px-4 max-w-4xl py-10">
-        <AdContainer slotId="1475703853" size="rectangle" />
-      </div>
 
       {/* ══════════════════════════════════════════════ */}
       {/* Blog Highlights                              */}

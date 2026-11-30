@@ -1,8 +1,6 @@
 import { Metadata } from 'next';
 import { Suspense } from 'react';
 import InvestmentCalculator from '@/components/calculators/investment/InvestmentCalculator';
-import AdContainer from '@/components/ads/AdContainer';
-import StickyAdSidebar from '@/components/ads/StickyAdSidebar';
 import { Badge } from '@/components/ui/badge';
 import { TrendingUp } from 'lucide-react';
 import CalculatorSchemaInjector from '@/components/seo/CalculatorSchemaInjector';
@@ -52,7 +50,7 @@ export default function InvestmentCalculatorPage() {
             <InvestmentCalculator currency="USD" locale="en-US" />
             </Suspense>
 
-            <div className="mt-16 grid md:grid-cols-[2fr_1fr] gap-8">
+            <div className="mx-auto mt-16 max-w-3xl">
                 <div className="prose max-w-none text-slate-600 bg-white p-8 rounded-2xl border border-slate-100 shadow-sm">
                     <h2 className="text-2xl font-bold text-slate-900">The Magic of Compounding</h2>
                     <p>
@@ -62,14 +60,6 @@ export default function InvestmentCalculatorPage() {
                     <p>
                         Time is your biggest asset. Investing $500/month starting at age 25 yields significantly more at age 60 than starting at age 35, even if you invest double the amount later.
                     </p>
-                </div>
-
-                <div className="space-y-6">
-                    {/* Standard rectangle ad on mobile/tablet, sticky skyscraper on desktop */}
-                    <div className="lg:hidden">
-                        <AdContainer size="rectangle" slotId="1475703853" />
-                    </div>
-                    <StickyAdSidebar slotId="5821640937" />
                 </div>
             </div>
 

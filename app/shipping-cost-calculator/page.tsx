@@ -1,3 +1,4 @@
+import CustomCalculatorCallout from '@/components/services/CustomCalculatorCallout';
 import { Metadata } from 'next';
 import ShippingCalculator from '@/components/calculators/business/ShippingCalculator';
 import CalculatorSchemaInjector from '@/components/seo/CalculatorSchemaInjector';
@@ -41,6 +42,8 @@ export default function Page() {
             Accuracy saves money and helps in better planning.
         </p>
       </article>
+
+      <CustomCalculatorCallout compact />
 
       <RelatedCalculators category="business" currentHref="/shipping-cost-calculator" />
     </div>

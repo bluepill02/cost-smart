@@ -1,8 +1,6 @@
 import { Metadata } from 'next';
 import { Suspense } from 'react';
 import LoanCalculator from '@/components/calculators/loan/LoanCalculator';
-import AdContainer from '@/components/ads/AdContainer';
-import StickyAdSidebar from '@/components/ads/StickyAdSidebar';
 import { Badge } from '@/components/ui/badge';
 import { ShieldCheck } from 'lucide-react';
 import CalculatorSchemaInjector from '@/components/seo/CalculatorSchemaInjector';
@@ -53,7 +51,7 @@ export default function LoanCalculatorPage() {
             <LoanCalculator currency="USD" locale="en-US" />
             </Suspense>
 
-            <div className="mt-16 grid md:grid-cols-[2fr_1fr] gap-8">
+            <div className="mx-auto mt-16 max-w-3xl">
                 <div className="prose max-w-none text-slate-600 bg-white p-8 rounded-2xl border border-slate-100 shadow-sm">
                     <h2 className="text-2xl font-bold text-slate-900">Understanding the &quot;True Cost&quot; of Debt</h2>
                     <p>
@@ -70,14 +68,6 @@ export default function LoanCalculatorPage() {
                             <strong>Pro Tip:</strong> Making one extra mortgage payment per year can shave years off your loan term!
                         </p>
                     </div>
-                </div>
-
-                <div className="space-y-6">
-                    {/* Standard rectangle ad on mobile/tablet, sticky skyscraper on desktop */}
-                    <div className="lg:hidden">
-                        <AdContainer size="rectangle" slotId="1475703853" />
-                    </div>
-                    <StickyAdSidebar slotId="5821640937" />
                 </div>
             </div>
 

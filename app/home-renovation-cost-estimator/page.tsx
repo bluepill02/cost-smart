@@ -2,7 +2,6 @@ import React from 'react';
 import { Metadata } from 'next';
 import HomeRenovationCalculator from '@/components/calculators/real-estate/HomeRenovationCalculator';
 import RelatedTools from '@/components/calculators/RelatedTools';
-import AdContainer from '@/components/ads/AdContainer';
 import AmazonRecommendations from '@/components/affiliate/AmazonRecommendations';
 import CalculatorSchemaInjector from '@/components/seo/CalculatorSchemaInjector';
 import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
@@ -33,7 +32,6 @@ export default function HomeRenovationPage() {
           Planning a makeover? Estimate the budget for your home renovation project, including painting, flooring, and civil work.
         </p>
 
-        <AdContainer slotId="1475703853" className="mb-8 h-[90px]" />
 
         <div className="max-w-4xl mx-auto">
           <HomeRenovationCalculator />

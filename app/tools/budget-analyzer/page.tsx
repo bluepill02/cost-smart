@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import BudgetAnalyzer from '@/components/features/BudgetAnalyzer';
-import AdContainer from '@/components/ads/AdContainer';
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
 import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
 
@@ -44,8 +43,6 @@ export default function BudgetAnalyzerPage() {
           </div>
         </div>
 
-        {/* Top Ad */}
-        <AdContainer size="leaderboard" className="container mx-auto px-4 max-w-6xl mb-8" />
 
         {/* Budget Analyzer Component */}
         <BudgetAnalyzer />
@@ -123,8 +120,6 @@ export default function BudgetAnalyzerPage() {
           </div>
         </div>
 
-        {/* Bottom Ad */}
-        <AdContainer size="leaderboard" className="container mx-auto px-4 max-w-6xl mt-8" />
       </div>
     </div>
   );
