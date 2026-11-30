@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Share2, Link2, Check, Facebook, Linkedin, Mail, MessageCircle } from 'lucide-react';
+import { Share2, Link2, Check, Globe, Mail, MessageCircle } from 'lucide-react';
+import { LinkedInLogoIcon } from '@radix-ui/react-icons';
 import { Button } from '@/components/ui/button';
 import ShareableURLManager from '@/lib/shareable-url';
 
@@ -127,7 +128,7 @@ export function ShareButton({
             onClick={handleFacebookShare}
             className="w-full px-4 py-2 text-left text-sm hover:bg-slate-100 flex items-center gap-2"
           >
-            <Facebook className="w-4 h-4" />
+            <Globe className="w-4 h-4" />
             <span>Share on Facebook</span>
           </button>
 
@@ -145,7 +146,7 @@ export function ShareButton({
             onClick={handleLinkedInShare}
             className="w-full px-4 py-2 text-left text-sm hover:bg-slate-100 flex items-center gap-2"
           >
-            <Linkedin className="w-4 h-4" />
+            <LinkedInLogoIcon className="w-4 h-4" />
             <span>Share on LinkedIn</span>
           </button>
 
