@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
 import InflationCalculator from '@/components/calculators/inflation/InflationCalculator';
-import AdContainer from '@/components/ads/AdContainer';
 import { Badge } from '@/components/ui/badge';
 import { TrendingUp } from 'lucide-react';
 import CalculatorSchemaInjector from '@/components/seo/CalculatorSchemaInjector';
@@ -55,9 +54,6 @@ export default function InflationPage() {
                     </p>
                 </div>
 
-                <div className="space-y-6">
-                    <AdContainer size="rectangle" />
-                </div>
             </div>
 
             <RelatedCalculators category="investment" currentHref="/inflation" />

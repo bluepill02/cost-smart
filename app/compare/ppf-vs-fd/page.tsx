@@ -3,7 +3,6 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ArrowRight, Shield, Landmark, TrendingUp, AlertCircle, Calendar } from 'lucide-react';
-import AdContainer from '@/components/ads/AdContainer';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { FAQSection } from '@/components/ui/FAQSection';
 import { RBIDataBadge } from '@/components/ui/DataFreshnessBadge';
@@ -64,7 +63,6 @@ export default function PPFvsFDPage() {
             className="mb-6"
           />
 
-          <AdContainer size="leaderboard" className="mb-8" slotId="1475703853" />
 
           {/* Header */}
           <div className="text-center mb-12">
@@ -452,7 +450,6 @@ export default function PPFvsFDPage() {
           {/* FAQ Section */}
           <FAQSection faqs={faqs} className="mb-12" />
 
-          <AdContainer size="leaderboard" className="mb-8" slotId="1475703853" />
         </div>
       </div>
     </>

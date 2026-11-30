@@ -34,7 +34,7 @@ export default function PrivacyPage() {
 
             <h2>3. Third-Party Services</h2>
             <p>
-                We use third-party providers such as Google Analytics, Google AdSense, and Botpress (customer assistant). Botpress is only loaded after you accept optional cookies.
+                We use third-party providers such as Google Analytics and Botpress (customer assistant). Botpress is only loaded after you accept optional cookies. If you follow the custom-project inquiry link, you leave CostSmart for Contra; any information you choose to provide there is handled by Contra.
             </p>
 
             <h2>4. Contact Us</h2>

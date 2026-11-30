@@ -20,7 +20,6 @@ export const PREMIUM_CONFIG = {
       planId: 'P-9D476140703510157NIJUZ7A',
       features: [
         'Unlimited PDF report exports',
-        'Ad-free experience',
         'Advanced AI financial advice with action steps',
         'Priority email support',
         'Advanced charts & projections',

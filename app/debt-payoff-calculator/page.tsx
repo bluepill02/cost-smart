@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
 import DebtPayoffCalculator from '@/components/calculators/debt/DebtPayoffCalculator';
-import AdContainer from '@/components/ads/AdContainer';
 import { Badge } from '@/components/ui/badge';
 import { TrendingDown } from 'lucide-react';
 import CalculatorSchemaInjector from '@/components/seo/CalculatorSchemaInjector';
@@ -67,9 +66,6 @@ export default function DebtCalculatorPage() {
                             </ul>
                         </div>
                     </div>
-                </div>
-                <div className="space-y-6">
-                    <AdContainer size="rectangle" />
                 </div>
             </div>
 

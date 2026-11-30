@@ -4,7 +4,6 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { Sparkles, ArrowRight } from 'lucide-react';
 import SolarForm from '@/components/calculators/SolarForm';
-import AdContainer from '@/components/ads/AdContainer';
 import RelatedTools from '@/components/layouts/RelatedTools';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -173,7 +172,6 @@ export default async function CitySolarPage({ params }: { params: Promise<{ city
             <div className="container mx-auto px-4 max-w-5xl">
                 {/* Breadcrumb / Header */}
                 <div className="mb-8">
-                    <AdContainer size="leaderboard" className="mb-8" slotId="1475703853" />
                     <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
                         Solar ROI in <span className="text-emerald-600">{city.city_name}</span>
                     </h1>
@@ -224,8 +222,6 @@ export default async function CitySolarPage({ params }: { params: Promise<{ city
 
                         <NeighborhoodCTA />
 
-                        {/* Ad Placeholder (Inline) - High CTR Location: Between Form and Content */}
-                        <AdContainer size="inline" className="my-8" slotId="1475703853" />
 
                     </div>
 
@@ -286,8 +282,6 @@ export default async function CitySolarPage({ params }: { params: Promise<{ city
                                 </CardContent>
                             </Card>
 
-                            {/* Sidebar Ad - Sticky Visibility */}
-                            <AdContainer size="rectangle" slotId="1475703853" />
                         </div>
                     </div>
                 </div>

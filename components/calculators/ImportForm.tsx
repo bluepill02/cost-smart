@@ -2,7 +2,6 @@
 
 import React, { useState, useMemo, useCallback } from 'react';
 import { Calculator, TrendingUp, Info, ShieldCheck, ExternalLink } from 'lucide-react';
-import AdContainer from '@/components/ads/AdContainer';
 import ShareButton from '@/components/features/ShareButton';
 import { useAIClassifier } from '@/lib/hooks/useAIClassifier';
 import { Loader2, Sparkles } from 'lucide-react';
@@ -378,8 +377,6 @@ export default function ImportForm() {
                     </CardContent>
                 </Card>
 
-                {/* Ad Placeholder - High visibility below results */}
-                <AdContainer size="rectangle" className="mt-8" />
             </div>
         </div>
     );
