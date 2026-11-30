@@ -1,8 +1,6 @@
 import { Metadata } from 'next';
 import { Suspense } from 'react';
 import InvestmentCalculator from '@/components/calculators/investment/InvestmentCalculator';
-import AdContainer from '@/components/ads/AdContainer';
-import AfterResultAd from '@/components/ads/AfterResultAd';
 import { Badge } from '@/components/ui/badge';
 import { TrendingUp, IndianRupee } from 'lucide-react';
 import CalculatorSchemaInjector from '@/components/seo/CalculatorSchemaInjector';
@@ -64,8 +62,6 @@ export default function SIPCalculatorPage() {
             />
             </Suspense>
 
-            {/* High-viewability ad — shown right after user sees their result */}
-            <AfterResultAd slotId="1475703853" />
 
             {/* Lead capture — offer to email detailed report */}
             <CalculatorResultGate />
@@ -94,7 +90,6 @@ export default function SIPCalculatorPage() {
                 </div>
 
                 <div className="space-y-6">
-                    <AdContainer size="rectangle" />
                     <RelatedCalculators category="investment" currentHref="/in/sip-calculator" />
                 </div>
             </div>

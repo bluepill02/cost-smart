@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
 import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
-import AdContainer from '@/components/ads/AdContainer';
 import NeighborhoodExplorer from '@/components/features/NeighborhoodExplorer';
 import Link from 'next/link';
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
@@ -26,7 +25,6 @@ export default function NeighborhoodExplorerPage() {
     <div className="container mx-auto px-4 py-12 bg-slate-50 min-h-screen">
       <CalculatorSchemaInjector calculatorName="Neighborhood Explorer" calculatorDescription="Explore any neighborhood before buying or renting. Check nearby schools, hospitals, parks, transit, and shopping." urlPath="/neighborhood-explorer" calculatorType="property" />
       <BreadcrumbSchema items={[{ label: 'Tools', href: '/tools' }, { label: 'Neighborhood Explorer' }]} currentPath="/neighborhood-explorer" />
-      <AdContainer className="mb-8" slotId="1475703853" />
 
       <div className="text-center mb-10">
         <h1 className="text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">
@@ -41,7 +39,6 @@ export default function NeighborhoodExplorerPage() {
         <NeighborhoodExplorer />
       </div>
 
-      <AdContainer className="mt-8" slotId="1706594832" size="inline" />
 
       {/* SEO Content Section */}
       <section className="max-w-4xl mx-auto mt-16 prose prose-slate">

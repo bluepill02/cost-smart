@@ -5,7 +5,6 @@ import React, { useState, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { TrendingUp, Save, Printer, Share2, Check as CheckIcon } from 'lucide-react';
 import { buildShareableURL } from '@/lib/shareable-url';
-import AdContainer from '@/components/ads/AdContainer';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -277,10 +276,6 @@ export default function InvestmentCalculator({
                     </Card>
                 </div>
                 
-                {/* Dynamically placed in-content ad slot */}
-                <div className="my-4 print:hidden">
-                    <AdContainer slotId="4057982103" size="square" />
-                </div>
 
                 <Card>
                     <CardHeader className="pb-2">

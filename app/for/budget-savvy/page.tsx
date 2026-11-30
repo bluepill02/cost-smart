@@ -197,7 +197,7 @@ export default function BudgetSavvyLandingPage() {
               {
                 step: 3,
                 title: 'Upgrade for Control',
-                desc: 'Pro at $4.99/mo gives you complete financial control: unlimited budgets, data export, and ad-free experience.',
+                desc: 'Pro at $4.99/mo gives you complete financial control: unlimited budgets and data export.',
                 color: 'bg-purple-600',
               },
             ].map(({ step, title, desc, color }) => (
@@ -226,7 +226,6 @@ export default function BudgetSavvyLandingPage() {
                 'AI-powered spending insights',
                 'CSV & PDF data export',
                 'Advanced reporting & trends',
-                'Ad-free experience',
                 'All 30+ calculators unlocked',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2 text-sm text-slate-700">

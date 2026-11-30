@@ -1,7 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
 import PPPCalculator from '@/components/calculators/PPPCalculator';
-import AdContainer from '@/components/ads/AdContainer';
 import RelatedTools from '@/components/layouts/RelatedTools';
 
 export const metadata: Metadata = {
@@ -39,9 +38,6 @@ export default function GlobalSalaryPage() {
                             <strong>Purchasing Power Parity (PPP)</strong> solves this by comparing the cost of a standard &quot;basket of goods&quot;
                             in different countries. This tool uses World Bank PPP data to give you a realistic salary comparison.
                         </p>
-                    </div>
-                    <div>
-                        <AdContainer size="rectangle" slotId="847562910" />
                     </div>
                 </div>
             </div>
