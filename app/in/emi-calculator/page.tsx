@@ -1,9 +1,6 @@
 import { Metadata } from 'next';
 import { Suspense } from 'react';
 import LoanCalculator from '@/components/calculators/loan/LoanCalculator';
-import AdContainer from '@/components/ads/AdContainer';
-import AfterResultAd from '@/components/ads/AfterResultAd';
-import StickyAdSidebar from '@/components/ads/StickyAdSidebar';
 import { Badge } from '@/components/ui/badge';
 import { ShieldCheck, IndianRupee } from 'lucide-react';
 import CalculatorSchemaInjector from '@/components/seo/CalculatorSchemaInjector';
@@ -62,8 +59,6 @@ export default function IndianEMICalculatorPage() {
             />
             </Suspense>
 
-            {/* High-viewability ad — shown right after user sees their EMI result */}
-            <AfterResultAd slotId="1475703853" />
 
             {/* Share row */}
             <div className="flex items-center gap-3 flex-wrap mt-2 mb-2">
@@ -90,10 +85,6 @@ export default function IndianEMICalculatorPage() {
                 </div>
 
                 <div className="space-y-6">
-                    <div className="lg:hidden">
-                        <AdContainer size="rectangle" slotId="1475703853" />
-                    </div>
-                    <StickyAdSidebar slotId="5821640937" />
                     <RelatedCalculators category="loan" currentHref="/in/emi-calculator" />
                 </div>
             </div>

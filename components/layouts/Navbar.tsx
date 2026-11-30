@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Zap, Menu, X, ChevronDown, Sparkles } from 'lucide-react';
+import { Zap, Menu, X, ChevronDown } from 'lucide-react';
 
 const CALC_GROUPS = [
   {
@@ -128,11 +128,10 @@ export default function Navbar() {
             About
           </Link>
           <Link
-            href="/pricing"
-            className="flex items-center gap-1 text-sm font-medium text-amber-600 hover:text-amber-700 transition-colors px-3 py-2 rounded-lg hover:bg-amber-50"
+            href="/custom-calculators"
+            className="flex items-center gap-1 text-sm font-medium text-emerald-800 hover:text-emerald-900 transition-colors px-3 py-2 rounded-lg hover:bg-emerald-50"
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            Pro
+            Custom Builds
           </Link>
           <Link
             href="/calculators"
@@ -178,7 +177,7 @@ export default function Navbar() {
             <Link href="/compare" onClick={() => setMobileOpen(false)} className="text-sm font-medium text-slate-600 hover:text-emerald-600 text-center py-2">Compare</Link>
             <Link href="/blog" onClick={() => setMobileOpen(false)} className="text-sm font-medium text-slate-600 hover:text-emerald-600 text-center py-2">Blog</Link>
             <Link href="/about" onClick={() => setMobileOpen(false)} className="text-sm font-medium text-slate-600 hover:text-emerald-600 text-center py-2">About</Link>
-            <Link href="/pricing" onClick={() => setMobileOpen(false)} className="text-sm font-medium text-amber-600 hover:text-amber-700 text-center py-2 flex items-center justify-center gap-1"><Sparkles className="w-3.5 h-3.5" />Pro</Link>
+            <Link href="/custom-calculators" onClick={() => setMobileOpen(false)} className="text-sm font-medium text-emerald-800 hover:text-emerald-900 text-center py-2 flex items-center justify-center gap-1">Custom Builds</Link>
           </div>
           <Link
             href="/calculators"

@@ -31,10 +31,10 @@ export default function CookieConsent() {
     // Set Google Consent Mode v2 if defined
     if (typeof window !== 'undefined' && window.gtag) {
       window.gtag('consent', 'update', {
-        'ad_storage': 'granted',
+        'ad_storage': 'denied',
         'analytics_storage': 'granted',
-        'ad_user_data': 'granted',
-        'ad_personalization': 'granted'
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied'
       });
     }
     if (typeof window !== 'undefined') {
@@ -82,7 +82,7 @@ export default function CookieConsent() {
             </div>
             
             <p className="text-slate-600 dark:text-slate-350 text-xs leading-relaxed mt-2">
-              We use cookies to analyze site traffic, personalize content, and serve relevant financial advertisements (via Google AdSense) to keep this tool free.
+              We use optional cookies to understand site usage and enable the customer assistant.
             </p>
 
             {showDetails && (
@@ -93,10 +93,6 @@ export default function CookieConsent() {
                 </div>
                 <div className="flex justify-between items-center text-xs">
                   <div className="font-semibold text-slate-700 dark:text-slate-300">Analytics (Google Analytics)</div>
-                  <span className="text-[10px] bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 px-2 py-0.5 rounded-full font-medium">Standard</span>
-                </div>
-                <div className="flex justify-between items-center text-xs">
-                  <div className="font-semibold text-slate-700 dark:text-slate-300">Ad Personalization (Google AdSense)</div>
                   <span className="text-[10px] bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 px-2 py-0.5 rounded-full font-medium">Standard</span>
                 </div>
                 <div className="flex justify-between items-center text-xs">

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import DocumentScanner from '@/components/features/DocumentScanner';
-import AdContainer from '@/components/ads/AdContainer';
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
 import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
 
@@ -44,8 +43,6 @@ export default function DocumentScannerPage() {
           </div>
         </div>
 
-        {/* Top Ad */}
-        <AdContainer size="leaderboard" className="container mx-auto px-4 max-w-6xl mb-8" />
 
         {/* Document Scanner Component */}
         <DocumentScanner />
@@ -136,8 +133,6 @@ export default function DocumentScannerPage() {
           </div>
         </div>
 
-        {/* Bottom Ad */}
-        <AdContainer size="leaderboard" className="container mx-auto px-4 max-w-6xl mt-8" />
       </div>
     </div>
   );

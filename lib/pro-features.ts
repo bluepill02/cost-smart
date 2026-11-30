@@ -27,17 +27,6 @@ export const PRO_FEATURES: Record<string, ProFeature> = {
       'Tax optimization suggestions',
     ],
   },
-  'ad-free': {
-    name: 'Ad-Free Experience',
-    description:
-      'Enjoy a distraction-free experience without any advertisements while using all calculators.',
-    benefits: [
-      'Zero ads across all calculators',
-      'Faster page loads without ad scripts',
-      'Cleaner, distraction-free interface',
-      'Uninterrupted calculations and analysis',
-    ],
-  },
   'advanced-analytics': {
     name: 'Advanced Analytics',
     description:

@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { INDIAN_CITIES } from '@/lib/pseo-data/cities';
 import { INDIAN_STATES_STAMP_DUTY } from '@/lib/pseo-data/stamp-duty';
+import { DECISION_CALCULATORS } from '@/lib/decision-calculators';
 import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -55,6 +56,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   );
 
+  urls.push({ url: `${baseUrl}/custom-calculators`, changeFrequency: 'monthly', priority: 0.8 });
+
   // Base calculator pages (31 calculators)
   const calculators = [
     'solar-roi',
@@ -99,6 +102,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     });
   });
+
+  for (const tool of DECISION_CALCULATORS) {
+    urls.push({ url: `${baseUrl}/tools/${tool.slug}`, changeFrequency: 'monthly', priority: 0.8 });
+  }
 
   // Solar ROI - City-specific pages (63 pages)
   INDIAN_CITIES.forEach((city) => {
