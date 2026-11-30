@@ -2,7 +2,6 @@ import { Metadata } from 'next';
 import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
 import CurrencyConverter from '@/components/calculators/currency/CurrencyConverter';
 import { getLatestRates } from '@/lib/currency-api';
-import AdContainer from '@/components/ads/AdContainer';
 import CalculatorSchemaInjector from '@/components/seo/CalculatorSchemaInjector';
 import RelatedCalculators from '@/components/features/RelatedCalculators';
 
@@ -50,8 +49,6 @@ export default async function CurrencyPage() {
                 </div>
 
                 <div className="space-y-6">
-                    {/* Sidebar Ad */}
-                    <AdContainer size="rectangle" />
 
                     <div className="bg-emerald-50 p-6 rounded-xl border border-emerald-100">
                         <h3 className="font-bold text-emerald-800 mb-2">Why trust these rates?</h3>

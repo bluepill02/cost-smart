@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { FileText, ShieldOff, BrainCircuit, Sparkles, ScanLine } from 'lucide-react';
+import { FileText, BarChart3, BrainCircuit, Sparkles, ScanLine } from 'lucide-react';
 
 export default function PremiumBanner() {
   return (
@@ -29,8 +29,8 @@ export default function PremiumBanner() {
                 Export PDF Reports
               </span>
               <span className="flex items-center gap-1.5">
-                <ShieldOff className="w-4 h-4 text-emerald-400" />
-                Ad-Free
+                <BarChart3 className="w-4 h-4 text-emerald-400" />
+                Advanced Charts
               </span>
               <span className="flex items-center gap-1.5">
                 <BrainCircuit className="w-4 h-4 text-emerald-400" />

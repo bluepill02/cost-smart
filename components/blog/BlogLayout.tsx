@@ -1,5 +1,4 @@
 import React from 'react';
-import AdContainer from '@/components/ads/AdContainer';
 import ReadingProgress from '@/components/blog/ReadingProgress';
 import ShareResultButton from '@/components/features/ShareResultButton';
 import Link from 'next/link';
@@ -138,10 +137,6 @@ export const BlogLayout = ({
           </div>
         </header>
 
-        {/* Top Ad */}
-        <div className="mb-10">
-          <AdContainer slotId="1475703853" />
-        </div>
 
         {/* Article body */}
         <div className="prose prose-slate prose-lg max-w-none
@@ -167,10 +162,6 @@ export const BlogLayout = ({
           />
         </div>
 
-        {/* Bottom Ad */}
-        <div className="mt-10">
-          <AdContainer slotId="1475703853" />
-        </div>
 
         {/* Related posts */}
         {relatedPosts && relatedPosts.length > 0 && (

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import FinancialTranslator from '@/components/features/FinancialTranslator';
-import AdContainer from '@/components/ads/AdContainer';
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
 import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
 
@@ -44,8 +43,6 @@ export default function TranslatorPage() {
           </div>
         </div>
 
-        {/* Top Ad */}
-        <AdContainer size="leaderboard" className="container mx-auto px-4 max-w-6xl mb-8" />
 
         {/* Financial Translator Component */}
         <div className="max-w-3xl mx-auto">
@@ -123,8 +120,6 @@ export default function TranslatorPage() {
           </div>
         </div>
 
-        {/* Bottom Ad */}
-        <AdContainer size="leaderboard" className="container mx-auto px-4 max-w-6xl mt-8" />
       </div>
     </div>
   );

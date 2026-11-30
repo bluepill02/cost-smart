@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
 import StampDutyCalculator from '@/components/calculators/real-estate/StampDutyCalculator';
-import AdContainer from '@/components/ads/AdContainer';
 import JsonLd from '@/components/seo/JsonLd';
 import { getCalculatorSchema } from '@/lib/seo-utils';
 import Link from 'next/link';
@@ -45,9 +44,6 @@ export default function Page() {
                 <li><strong>Gender:</strong> Many states offer discounts to female buyers.</li>
                 <li><strong>Location:</strong> Municipal limits usually attract higher rates than Gram Panchayats.</li>
             </ul>
-        </div>
-        <div className="space-y-6">
-             <AdContainer size="rectangle" />
         </div>
       </div>
 
