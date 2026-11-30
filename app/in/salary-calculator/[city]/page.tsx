@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { INDIAN_CITIES, CityData } from '@/lib/pseo-data/cities';
 import SalaryCalculator from '@/components/calculators/income/SalaryCalculator';
-import AdContainer from '@/components/ads/AdContainer';
 import { MapPin, Briefcase, TrendingUp } from 'lucide-react';
 
 interface PageProps {
@@ -140,7 +139,6 @@ export default async function CitySalaryPage({ params }: PageProps) {
       </div>
 
       <div className="container mx-auto px-4 py-8">
-        <AdContainer size="leaderboard" className="mb-8" />
 
         <div className="max-w-6xl mx-auto mt-8">
           <div className="grid lg:grid-cols-3 gap-8">
@@ -201,7 +199,6 @@ export default async function CitySalaryPage({ params }: PageProps) {
 
             {/* Sidebar */}
             <div className="lg:col-span-1">
-              <AdContainer size="rectangle" className="mb-6" />
 
               {/* Quick Facts */}
               <div className="bg-white rounded-lg shadow-md p-6 mt-6">
@@ -387,9 +384,6 @@ export default async function CitySalaryPage({ params }: PageProps) {
             </div>
           </div>
 
-          <div className="mt-8">
-            <AdContainer size="leaderboard" />
-          </div>
         </div>
       </div>
 

@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
 import RetirementCalculator from '@/components/calculators/retirement/RetirementCalculator';
-import AdContainer from '@/components/ads/AdContainer';
 import { Badge } from '@/components/ui/badge';
 import { Palmtree } from 'lucide-react';
 import CalculatorSchemaInjector from '@/components/seo/CalculatorSchemaInjector';
@@ -56,9 +55,6 @@ export default function RetirementCalculatorPage() {
                         A common rule of thumb is that you can withdraw 4% of your retirement portfolio annually without running out of money.
                         Our calculator uses a more precise method based on your specific life expectancy and return rates.
                     </p>
-                </div>
-                <div className="space-y-6">
-                    <AdContainer size="rectangle" />
                 </div>
             </div>
 

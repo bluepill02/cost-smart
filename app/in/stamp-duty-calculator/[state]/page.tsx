@@ -2,7 +2,6 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import StampDutyCalculator from '@/components/calculators/real-estate/StampDutyCalculator';
-import AdContainer from '@/components/ads/AdContainer';
 import RelatedTools from '@/components/layouts/RelatedTools';
 import { INDIAN_STATES_STAMP_DUTY } from '@/lib/pseo-data/stamp-duty';
 
@@ -77,7 +76,6 @@ export default async function StateStampDutyPage({ params }: { params: Promise<{
                     </div>
 
                     <div className="space-y-6">
-                        <AdContainer size="rectangle" slotId="1475703853" />
                         <div className="bg-blue-50 p-6 rounded-xl border border-blue-100">
                             <h3 className="font-bold text-blue-900 mb-2">Did you know?</h3>
                             <p className="text-sm text-blue-800">

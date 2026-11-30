@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search } from 'lucide-react';
+import { DECISION_CALCULATORS } from '@/lib/decision-calculators';
 
 const ALL_TOOLS = [
   { name: 'SIP Calculator', href: '/in/sip-calculator', keywords: 'sip mutual fund monthly investment corpus' },
@@ -28,6 +29,7 @@ const ALL_TOOLS = [
   { name: 'TDS Calculator', href: '/in/tds-calculator', keywords: 'tds tax deducted source' },
   { name: 'Freelance Rate Calculator', href: '/freelance-rate-calculator', keywords: 'freelance hourly rate project pricing' },
   { name: 'Moving Cost Calculator', href: '/moving-cost-calculator', keywords: 'moving relocation packers movers cost' },
+  ...DECISION_CALCULATORS.map(tool => ({ name: tool.label, href: `/tools/${tool.slug}`, keywords: tool.keywords })),
 ];
 
 export default function HeroSearch() {
@@ -37,11 +39,12 @@ export default function HeroSearch() {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const results = query.length > 1
-    ? ALL_TOOLS.filter(t =>
-        t.name.toLowerCase().includes(query.toLowerCase()) ||
-        t.keywords.toLowerCase().includes(query.toLowerCase())
-      ).slice(0, 6)
+  const terms = query.trim().toLowerCase().split(/[\s-]+/).filter(Boolean);
+  const results = query.trim().length > 1
+    ? ALL_TOOLS.filter(t => {
+        const searchable = (t.name + ' ' + t.keywords).toLowerCase();
+        return terms.every(term => searchable.includes(term));
+      }).slice(0, 6)
     : [];
 
   const handleSelect = (href: string) => {
