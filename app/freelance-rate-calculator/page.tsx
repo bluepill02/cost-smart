@@ -1,3 +1,4 @@
+import CustomCalculatorCallout from '@/components/services/CustomCalculatorCallout';
 import { Metadata } from 'next';
 import FreelanceRateCalculator from '@/components/calculators/business/FreelanceRateCalculator';
 import CalculatorSchemaInjector from '@/components/seo/CalculatorSchemaInjector';
@@ -45,6 +46,8 @@ export default function Page() {
       </article>
 
       <AmazonRecommendations calculatorSlug="freelance-rate" />
+
+      <CustomCalculatorCallout compact />
 
       <RelatedCalculators category="business" currentHref="/freelance-rate-calculator" />
 

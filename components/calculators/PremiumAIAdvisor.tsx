@@ -6,7 +6,6 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { useCalculatorInsights } from '@/lib/use-calculator-features';
 import { useProStatus } from '@/lib/hooks/useProStatus';
-import AdContainer from '@/components/ads/AdContainer';
 import { trackEvent } from '@/lib/gtag';
 
 interface PremiumAIAdvisorProps {
@@ -141,9 +140,6 @@ export default function PremiumAIAdvisor({
           ) : (
             <div className="space-y-6 animate-in fade-in zoom-in duration-300">
               {/* Premium Top Sponsor Placement */}
-              <div className="border border-slate-100 rounded-lg p-2 dark:border-slate-800">
-                <AdContainer slotId="5012879463" size="leaderboard" />
-              </div>
 
               {/* Diagnosis section */}
               <div className="bg-indigo-50/30 dark:bg-indigo-950/10 border-l-4 border-indigo-500 p-4 rounded-r-xl">
@@ -195,9 +191,6 @@ export default function PremiumAIAdvisor({
               </div>
 
               {/* Premium Bottom Sponsor Placement */}
-              <div className="border border-slate-100 rounded-lg p-2 dark:border-slate-800">
-                <AdContainer slotId="7084920153" size="square" />
-              </div>
             </div>
           )}
 

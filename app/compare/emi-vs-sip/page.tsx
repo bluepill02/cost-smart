@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
 import EMIVsSIPCalculator from '@/components/calculators/compare/EMIVsSIPCalculator';
-import AdContainer from '@/components/ads/AdContainer';
 import JsonLd from '@/components/seo/JsonLd';
 import { getCalculatorSchema } from '@/lib/seo-utils';
 import RelatedTools from '@/components/layouts/RelatedTools';
@@ -52,9 +51,6 @@ export default function Page() {
                 <li><strong>Liquidity:</strong> SIPs are liquid; Real Estate is not.</li>
                 <li><strong>Tax:</strong> Home Loans offer tax benefits (Sec 24b, 80C) which reduce the effective interest rate. Ensure you factor this in.</li>
             </ul>
-        </div>
-        <div className="space-y-6">
-             <AdContainer size="rectangle" />
         </div>
       </div>
 

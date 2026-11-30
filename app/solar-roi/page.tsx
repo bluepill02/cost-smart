@@ -5,7 +5,6 @@ import { ArrowRight, MapPin, Globe, Sparkles } from 'lucide-react';
 
 import { INDIAN_CITIES } from '@/lib/pseo-data/cities';
 import { US_CITIES } from '@/lib/pseo-data/us-cities';
-import AdContainer from '@/components/ads/AdContainer';
 import { Badge } from '@/components/ui/badge';
 import CalculatorSchemaInjector from '@/components/seo/CalculatorSchemaInjector';
 import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
@@ -37,7 +36,6 @@ export default async function SolarLandingPage() {
     return (
         <div className="container mx-auto px-4 py-12 bg-slate-50 min-h-screen">
             <CalculatorSchemaInjector calculatorName="Solar ROI Calculator" calculatorDescription="Calculate solar savings, payback period, and 20-year ROI based on local irradiance and electricity rates." urlPath="/solar-roi" calculatorType="solar" />
-            <AdContainer className="mb-12" slotId="1475703853" />
 
             <div className="text-center mb-12">
                 <h1 className="text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">Select Your City</h1>
