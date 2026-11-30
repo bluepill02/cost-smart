@@ -1,7 +1,5 @@
 import { Metadata } from 'next';
 import FDCalculator from '@/components/calculators/savings/FDCalculator';
-import AdContainer from '@/components/ads/AdContainer';
-import AfterResultAd from '@/components/ads/AfterResultAd';
 import { Badge } from '@/components/ui/badge';
 import { Archive, IndianRupee } from 'lucide-react';
 import CalculatorSchemaInjector from '@/components/seo/CalculatorSchemaInjector';
@@ -51,7 +49,6 @@ export default function FDCalculatorPage() {
 
             <FDCalculator currency="INR" locale="en-IN" compoundingFrequency="quarterly" defaultPrincipal={100000} />
 
-            <AfterResultAd slotId="1475703853" />
 
             {/* Share row */}
             <div className="flex items-center gap-3 flex-wrap mt-2 mb-2">
@@ -70,7 +67,6 @@ export default function FDCalculatorPage() {
                     </p>
                 </div>
                 <div className="space-y-6">
-                    <AdContainer size="rectangle" />
                     <RelatedCalculators category="investment" currentHref="/in/fd-calculator" />
                 </div>
             </div>

@@ -1,3 +1,4 @@
+import CustomCalculatorCallout from '@/components/services/CustomCalculatorCallout';
 import { Metadata } from 'next';
 import BreakEvenCalculator from '@/components/calculators/business/BreakEvenCalculator';
 import CalculatorSchemaInjector from '@/components/seo/CalculatorSchemaInjector';
@@ -45,6 +46,8 @@ export default function Page() {
       </article>
 
       <AmazonRecommendations calculatorSlug="break-even" />
+
+      <CustomCalculatorCallout compact />
 
       <RelatedCalculators category="business" currentHref="/break-even-calculator" />
     </div>

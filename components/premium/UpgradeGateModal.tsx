@@ -46,7 +46,6 @@ export default function UpgradeGateModal({
   const benefits = feature?.benefits ?? [
     'Unlimited access to all Pro features',
     'Priority customer support',
-    'Ad-free experience',
   ];
 
   return (

@@ -2,7 +2,6 @@ import { Metadata } from 'next';
 import IndiaTaxCalculator from '@/components/calculators/tax/IndiaTaxCalculator';
 import GSTCalculator from '@/components/calculators/tax/GSTCalculator';
 import TDSCalculator from '@/components/calculators/business/TDSCalculator';
-import AdContainer from '@/components/ads/AdContainer';
 import JsonLd from '@/components/seo/JsonLd';
 import { getCalculatorSchema } from '@/lib/seo-utils';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -85,9 +84,6 @@ export default function Page() {
           </p>
       </div>
 
-      <div className="my-12">
-        <AdContainer size="leaderboard" slotId="1475703853" />
-      </div>
     </div>
   );
 }

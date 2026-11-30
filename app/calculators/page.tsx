@@ -5,7 +5,7 @@ import {
   Receipt, PiggyBank, ArrowRight, Zap,
   BarChart3, Shield,
 } from 'lucide-react';
-import AdContainer from '@/components/ads/AdContainer';
+import { DECISION_CALCULATORS } from '@/lib/decision-calculators';
 import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
 
 
@@ -31,6 +31,21 @@ export const metadata: Metadata = {
 };
 
 const ALL_CALCULATORS = [
+  {
+    category: 'Everyday Decisions',
+    icon: Calculator,
+    color: 'emerald',
+    bgColor: 'bg-emerald-50',
+    borderColor: 'border-emerald-200',
+    iconColor: 'text-emerald-600',
+    headerBg: 'bg-gradient-to-r from-teal-700 to-emerald-800',
+    tools: DECISION_CALCULATORS.map(tool => ({
+      name: tool.label,
+      href: `/tools/${tool.slug}`,
+      desc: tool.description,
+      badge: 'New',
+    })),
+  },
   {
     category: 'Personal Finance',
     icon: PiggyBank,
@@ -180,10 +195,6 @@ export default function AllCalculatorsPage() {
         </div>
       </section>
 
-      {/* Top Ad */}
-      <div className="container mx-auto px-4 py-6 max-w-5xl">
-        <AdContainer slotId="1706594832" size="leaderboard" />
-      </div>
 
       {/* Quick jump links */}
       <div className="container mx-auto px-4 max-w-5xl mb-8">
@@ -203,16 +214,10 @@ export default function AllCalculatorsPage() {
 
       {/* Calculator Categories */}
       <div className="container mx-auto px-4 max-w-5xl space-y-10 pb-16">
-        {ALL_CALCULATORS.map((cat, idx) => {
+        {ALL_CALCULATORS.map((cat) => {
           const Icon = cat.icon;
           return (
             <div key={cat.category}>
-              {/* Mid-content ad every 3 categories */}
-              {idx === 3 && (
-                <div className="py-4">
-                  <AdContainer slotId="1475703853" size="leaderboard" />
-                </div>
-              )}
 
               <section
                 id={cat.category.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-')}
@@ -258,10 +263,6 @@ export default function AllCalculatorsPage() {
         })}
       </div>
 
-      {/* Bottom Ad */}
-      <div className="container mx-auto px-4 max-w-5xl pb-8">
-        <AdContainer slotId="1475703853" size="rectangle" />
-      </div>
 
       {/* Trust Section */}
       <section className="bg-white border-t border-slate-200 py-12">

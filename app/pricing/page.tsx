@@ -8,15 +8,15 @@ import TestimonialsSection from '@/components/features/TestimonialsSection';
 import ProRecovery from '@/components/premium/ProRecovery';
 
 export const metadata: Metadata = {
-  title: 'Pricing | CostSmart Pro - PDF Reports, Ad-Free, AI Advice',
+  title: 'Pricing | CostSmart Pro - PDF Reports & Advanced Tools',
   description:
-    'Upgrade to CostSmart Pro for $4.99/month. Get unlimited PDF exports, advanced AI action plans, ad-free calculators, and priority support.',
+    'Upgrade to CostSmart Pro for $4.99/month. Get unlimited PDF exports, advanced AI action plans, and priority support.',
   alternates: {
     canonical: '/pricing',
   },
   openGraph: {
-    title: 'Pricing | CostSmart Pro - PDF Reports, Ad-Free, AI Advice',
-    description: 'Upgrade to CostSmart Pro for $4.99/month. Get unlimited PDF exports, advanced AI action plans, ad-free calculators, and priority support.',
+    title: 'Pricing | CostSmart Pro - PDF Reports & Advanced Tools',
+    description: 'Upgrade to CostSmart Pro for $4.99/month. Get unlimited PDF exports, advanced AI action plans, and priority support.',
     url: `${CANONICAL_DOMAIN}/pricing`,
     type: 'website',
     images: [{ url: `${CANONICAL_DOMAIN}/og-image.png`, width: 1200, height: 630, alt: 'CostSmart Pro Pricing' }],
@@ -65,11 +65,11 @@ export default function PricingPage() {
             <span className="text-sm font-medium text-emerald-400">CostSmart Pro</span>
           </div>
           <h1 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-4">
-            Choose a Plan That Pays for Itself
+            Advanced Tools, If You Need Them
           </h1>
           <p className="text-lg text-slate-400 max-w-2xl mx-auto">
             All calculators are free forever. Upgrade to Pro for premium exports,
-            ad-free experience, and advanced AI-powered financial advice you can act on.
+            and advanced AI-powered financial advice.
           </p>
           <p className="text-sm text-emerald-300 mt-3">
             Annual saves ${annualSavings} vs monthly billing.
@@ -153,7 +153,7 @@ export default function PricingPage() {
                 ['Shareable Result Links', true, true],
                 ['Mobile-Optimized', true, true],
                 ['PDF Report Exports', false, true],
-                ['Ad-Free Experience', false, true],
+                ['No Display Ads', true, true],
                 ['Advanced AI Financial Advice', false, true],
                 ['Priority Support', false, true],
                 ['Advanced Charts & Projections', false, true],

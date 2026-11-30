@@ -2,7 +2,6 @@ import React from 'react';
 import { Metadata } from 'next';
 import PropertyRegistrationCalculator from '@/components/calculators/real-estate/PropertyRegistrationCalculator';
 import RelatedTools from '@/components/calculators/RelatedTools';
-import AdContainer from '@/components/ads/AdContainer';
 import CalculatorSchemaInjector from '@/components/seo/CalculatorSchemaInjector';
 import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
 
@@ -32,7 +31,6 @@ export default function PropertyRegistrationPage() {
           Buying a new home? Calculate the exact government registration fees and stamp duty for your state.
         </p>
 
-        <AdContainer slotId="1475703853" className="mb-8 h-[90px]" />
 
         <div className="max-w-4xl mx-auto">
           <PropertyRegistrationCalculator />

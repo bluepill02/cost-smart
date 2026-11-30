@@ -12,7 +12,6 @@ import { Slider } from '@/components/ui/slider';
 import { Switch } from "@/components/ui/switch";
 import { formatCurrency } from '@/lib/formatters';
 import dynamic from 'next/dynamic';
-import ResultsWithAds from '@/components/ads/ResultsWithAds';
 
 const AreaChart = dynamic(() => import('recharts').then(mod => mod.AreaChart), { ssr: false });
 const Area = dynamic(() => import('recharts').then(mod => mod.Area), { ssr: false });
@@ -301,7 +300,7 @@ export default function HomeLoanCalculator({
                 </Card>
             </div>
 
-            <ResultsWithAds adSlotId="4057982103" calculatorName="Home Loan EMI">
+            <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
                 <div className="space-y-6">
                     <Card className="bg-slate-900 text-white border-none">
                         <CardHeader>
@@ -385,7 +384,7 @@ export default function HomeLoanCalculator({
                 <><Share2 className="w-4 h-4" />Share Calculation</>
               )}
             </button>
-            </ResultsWithAds>
+            </div>
         </div>
     );
 }

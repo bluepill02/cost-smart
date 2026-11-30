@@ -3,13 +3,11 @@ import "./globals.css";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
 import Script from "next/script";
-import AdContainer from '@/components/ads/AdContainer';
 import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
 import CookieConsent from "@/components/ui/CookieConsent";
 import BotpressLoader from "@/components/ui/BotpressLoader";
 import GoogleAnalyticsTracker from "@/components/analytics/GoogleAnalytics";
 import Providers from "@/components/providers/Providers";
-import SoftAdBlockMessage from "@/components/ads/SoftAdBlockMessage";
 import FloatingChatWidget from "@/components/features/FloatingChatWidget";
 import ExitIntentPopup from "@/components/lead-capture/ExitIntentPopup";
 import FloatingBottomBar from "@/components/lead-capture/FloatingBottomBar";
@@ -62,13 +60,6 @@ export default function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="theme-color" content="#f8fafc" />
 
-        {/* AdSense - standard async tag (no data-nscript) */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4280161410958958"
-          crossOrigin="anonymous"
-        />
-
         {/* Organization Schema - Root level for brand recognition */}
         <Script
           id="organization-schema"
@@ -109,21 +100,13 @@ export default function RootLayout({
         <Navbar />
         <GoogleAnalyticsTracker />
 
-        {/* No global sticky ad — ads placed contextually per page for better UX & CTR */}
 
         <main className="flex-1">
           {children}
         </main>
 
-        {/* Mid-page Ad - Safety Net */}
-        <div className="container mx-auto px-4 py-8">
-          <div className="max-w-4xl mx-auto">
-            <AdContainer slotId="1475703853" size="rectangle" />
-          </div>
-        </div>
 
         <Footer />
-        <SoftAdBlockMessage />
         {!process.env.NEXT_PUBLIC_BOTPRESS_BOT_URL && <FloatingChatWidget />}
         <LeadCaptureProvider>
           <ExitIntentPopup />

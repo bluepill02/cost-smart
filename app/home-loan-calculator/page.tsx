@@ -1,8 +1,6 @@
 import { Metadata } from 'next';
 import { Suspense } from 'react';
 import HomeLoanCalculator from '@/components/calculators/loan/HomeLoanCalculator';
-import AdContainer from '@/components/ads/AdContainer';
-import AfterResultAd from '@/components/ads/AfterResultAd';
 import CalculatorSchemaInjector from '@/components/seo/CalculatorSchemaInjector';
 import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
 import Link from 'next/link';
@@ -58,7 +56,6 @@ export default function Page() {
       />
       </Suspense>
 
-      <AfterResultAd slotId="1475703853" />
 
       {/* Share row */}
       <div className="flex items-center gap-3 flex-wrap mt-2 mb-6">
@@ -83,7 +80,6 @@ export default function Page() {
             </ul>
         </div>
         <div className="space-y-6">
-             <AdContainer size="rectangle" />
              <RelatedCalculators category="loan" currentHref="/home-loan-calculator" />
         </div>
       </div>

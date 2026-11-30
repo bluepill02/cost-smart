@@ -2,7 +2,6 @@
 
 import React, { useState, useMemo } from 'react';
 import { Wallet, Save, Printer } from 'lucide-react';
-import AdContainer from '@/components/ads/AdContainer';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -183,10 +182,6 @@ export default function SalaryCalculator({
                         </CardContent>
                     </Card>
 
-                    {/* Dynamically placed in-content ad slot */}
-                    <div className="my-2 print:hidden">
-                        <AdContainer slotId="4057982103" size="square" />
-                    </div>
 
                     <Card>
                         <CardHeader className="pb-2"><CardTitle className="text-base">Breakdown</CardTitle></CardHeader>

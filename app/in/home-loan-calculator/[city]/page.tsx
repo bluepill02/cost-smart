@@ -4,7 +4,6 @@ import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { INDIAN_CITIES, CityData } from '@/lib/pseo-data/cities';
 import HomeLoanCalculator from '@/components/calculators/loan/HomeLoanCalculator';
-import AdContainer from '@/components/ads/AdContainer';
 import { Building2, TrendingUp, MapPin } from 'lucide-react';
 
 interface PageProps {
@@ -146,7 +145,6 @@ export default async function CityHomeLoanPage({ params }: PageProps) {
       </div>
 
       <div className="container mx-auto px-4 py-8">
-        <AdContainer size="leaderboard" className="mb-8" />
 
         <div className="max-w-6xl mx-auto mt-8">
           <div className="grid lg:grid-cols-3 gap-8">
@@ -201,7 +199,6 @@ export default async function CityHomeLoanPage({ params }: PageProps) {
 
             {/* Sidebar */}
             <div className="lg:col-span-1">
-              <AdContainer size="rectangle" className="mb-6" />
 
               {/* Quick Facts */}
               <div className="bg-white rounded-lg shadow-md p-6 mt-6">
@@ -382,9 +379,6 @@ export default async function CityHomeLoanPage({ params }: PageProps) {
             </div>
           </div>
 
-          <div className="mt-8">
-            <AdContainer size="leaderboard" />
-          </div>
         </div>
       </div>
 
