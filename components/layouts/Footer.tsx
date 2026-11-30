@@ -75,6 +75,8 @@ export default function Footer() {
               <li><Link href="/compare" className="hover:text-emerald-400 transition-colors">Compare Tools</Link></li>
               <li><Link href="/blog" className="hover:text-emerald-400 transition-colors">Financial Blog</Link></li>
               <li><Link href="/about" className="hover:text-emerald-400 transition-colors">About Us</Link></li>
+              <li><Link href="/custom-calculators" className="hover:text-emerald-400 transition-colors">Custom Builds</Link></li>
+              <li><Link href="/pricing" className="hover:text-emerald-400 transition-colors">CostSmart Pro</Link></li>
               <li><Link href="/privacy" className="hover:text-emerald-400 transition-colors">Privacy Policy</Link></li>
               <li><Link href="/terms" className="hover:text-emerald-400 transition-colors">Terms of Service</Link></li>
               <li><Link href="/cookies" className="hover:text-emerald-400 transition-colors">Cookie Policy</Link></li>

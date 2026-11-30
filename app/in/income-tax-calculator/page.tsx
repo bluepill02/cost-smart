@@ -1,7 +1,5 @@
 import { Metadata } from 'next';
 import IndiaTaxCalculator from '@/components/calculators/tax/IndiaTaxCalculator';
-import AdContainer from '@/components/ads/AdContainer';
-import AfterResultAd from '@/components/ads/AfterResultAd';
 import { Badge } from '@/components/ui/badge';
 import { IndianRupee } from 'lucide-react';
 import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
@@ -49,7 +47,6 @@ export default function TaxCalculatorPage() {
 
             <IndiaTaxCalculator />
 
-            <AfterResultAd slotId="1475703853" />
 
             {/* Share row */}
             <div className="flex items-center gap-3 flex-wrap mt-2 mb-2">
@@ -69,7 +66,6 @@ export default function TaxCalculatorPage() {
                     </ul>
                 </div>
                 <div className="space-y-6">
-                    <AdContainer size="rectangle" />
                     <RelatedCalculators category="india-finance" currentHref="/in/income-tax-calculator" />
                 </div>
             </div>

@@ -266,7 +266,6 @@ export default function HomebuyersLandingPage() {
                   'Detailed PDF export',
                   'Full neighborhood analysis',
                   'Solar rooftop assessment (30/day)',
-                  'Ad-free experience',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-slate-700">
                     <Check className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />

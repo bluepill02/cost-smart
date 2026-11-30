@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
 import SalaryCalculator from '@/components/calculators/income/SalaryCalculator';
-import AdContainer from '@/components/ads/AdContainer';
 import { Badge } from '@/components/ui/badge';
 import { IndianRupee } from 'lucide-react';
 import CalculatorSchemaInjector from '@/components/seo/CalculatorSchemaInjector';
@@ -50,9 +49,6 @@ export default function IndianSalaryCalculatorPage() {
                         <li><strong>PF (Provident Fund):</strong> 12% of Basic is deducted from your pay. Employer matches this (included in CTC).</li>
                         <li><strong>Professional Tax:</strong> ~₹200/month in most states.</li>
                     </ul>
-                </div>
-                <div className="space-y-6">
-                    <AdContainer size="rectangle" />
                 </div>
             </div>
 

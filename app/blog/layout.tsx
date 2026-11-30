@@ -1,4 +1,3 @@
-import AdContainer from '@/components/ads/AdContainer';
 import Link from 'next/link';
 import { ArrowRight, Calculator } from 'lucide-react';
 
@@ -20,10 +19,6 @@ export default function BlogLayout({
 }) {
   return (
     <div className="min-h-screen bg-slate-50">
-      {/* Top leaderboard ad */}
-      <div className="container mx-auto px-4 pt-6 max-w-6xl">
-        <AdContainer slotId="1706594832" size="leaderboard" />
-      </div>
 
       <div className="container mx-auto px-4 py-8 max-w-6xl">
         <div className="grid lg:grid-cols-[1fr_300px] gap-8">
@@ -40,10 +35,6 @@ export default function BlogLayout({
               {children}
             </article>
 
-            {/* After-article ad */}
-            <div className="mt-8">
-              <AdContainer slotId="1475703853" size="rectangle" />
-            </div>
 
             {/* Related tools CTA */}
             <div className="mt-8 bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl border-2 border-emerald-200 p-6">
@@ -72,9 +63,7 @@ export default function BlogLayout({
 
           {/* Sidebar */}
           <aside className="space-y-6">
-            {/* Sidebar sticky ad */}
             <div className="sticky top-24 space-y-6">
-              <AdContainer slotId="5821640937" size="vertical" />
 
               {/* Quick tool links */}
               <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
