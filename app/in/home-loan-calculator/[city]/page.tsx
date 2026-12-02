@@ -1,3 +1,4 @@
+import { CalculatorCheckout } from '@/components/monetization/CalculatorCheckout';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
@@ -189,11 +190,13 @@ export default async function CityHomeLoanPage({ params }: PageProps) {
 
               {/* Calculator */}
               <Suspense fallback={null}>
-              <HomeLoanCalculator 
-                defaultAmount={Number(defaultLoanAmount)}
-                defaultRate={Number(defaultInterestRate)}
-                defaultTenure={20}
-              />
+              <CalculatorCheckout calculator="home" context={{ currency: "INR", initialPrincipal: Number(defaultLoanAmount) }}>
+                <HomeLoanCalculator
+                  defaultAmount={Number(defaultLoanAmount)}
+                  defaultRate={Number(defaultInterestRate)}
+                  defaultTenure={20}
+                />
+              </CalculatorCheckout>
               </Suspense>
             </div>
 

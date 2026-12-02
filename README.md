@@ -43,3 +43,13 @@ Create a reusable [Razorpay Payment Page](https://razorpay.com/payment-pages/) i
 The offer appears below the four Everyday Decisions calculators and the pricing plans. Razorpay hosts checkout and records payments. The support payment does not provide a Pro entitlement. CostSmart sends no calculator inputs to Razorpay.
 
 For the pilot, compare calculator-page engagement and return visits with a pre-launch baseline. In GA, `support_checkout_click` measures outbound interest among consenting visitors, with the placement recorded as the event label. Use the Razorpay dashboard for successful payments and refunds. Keep the offer limited to these placements until the engagement and payment data justify expanding it.
+
+## Pay-per-use calculators
+
+Set `PAID_CALCULATORS_ENABLED=true` at build and runtime to activate ₹29 Razorpay checkout for SIP, EMI, Income Tax, Home Loan, Fixed Deposit, Salary, Solar ROI city estimates, and Currency. The price is the same for Pro subscribers. Home Loan, Salary, and Solar variants that embed the same tools share the gate. Public formulas, examples, and articles remain readable. Existing US/general-purpose tools are separate calculators.
+
+Set the server-only `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` and configure the existing `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Test a full checkout and receipt recovery with Razorpay test credentials before using live credentials. Paid Currency results require working access to `api.frankfurter.dev` and a current rate.
+
+Each checkout covers a specific result calculated on the server before payment. Razorpay receives the amount, an opaque reference, and the calculator name. KV stores the result and payment reference for 30 days. The customer should save the private receipt code. It also stays in browser storage when available. Customers can reopen the same result from the calculator or at `/calculator-receipts`. A new set of inputs requires a new checkout.
+
+To pause new sales, disable the flag and redeploy. Keep the same Razorpay and KV credentials available for existing receipts.

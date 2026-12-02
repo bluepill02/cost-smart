@@ -1,5 +1,6 @@
 "use client";
 
+import { calculateFixedDeposit } from '@/lib/calculator-math/calculateFixedDeposit';
 import dynamic from 'next/dynamic';
 import React, { useState, useMemo } from 'react';
 import { Archive, Save, TrendingUp } from 'lucide-react';
@@ -39,33 +40,7 @@ export default function FDCalculator({
     const [rate, setRate] = useState<number>(currency === 'INR' ? 7.25 : 5.0);
     const [years, setYears] = useState<number>(5);
 
-    const result = useMemo(() => {
-        // A = P(1 + r/n)^(nt)
-        let n = 1;
-        if (compoundingFrequency === 'quarterly') n = 4;
-        if (compoundingFrequency === 'monthly') n = 12;
-
-        const r = rate / 100;
-        const totalAmount = principal * Math.pow(1 + r/n, n * years);
-        const totalInterest = totalAmount - principal;
-
-        // Chart Data
-        const data = [];
-        for (let i = 0; i <= years; i++) {
-            const val = principal * Math.pow(1 + r/n, n * i);
-            data.push({
-                year: `Year ${i}`,
-                value: Math.round(val),
-                principal: principal
-            });
-        }
-
-        return {
-            totalAmount,
-            totalInterest,
-            data
-        };
-    }, [principal, rate, years, compoundingFrequency]);
+    const result = useMemo(() => calculateFixedDeposit(principal, rate, years, compoundingFrequency), [principal, rate, years, compoundingFrequency]);
 
     const [saved, setSaved] = useState(false);
     const handleSave = () => {

@@ -1,3 +1,4 @@
+import { CalculatorCheckout } from '@/components/monetization/CalculatorCheckout';
 import React, { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
@@ -51,7 +52,9 @@ export default async function CityHomeLoanPage({ params }: { params: Promise<{ c
 
                 <div className="bg-white p-6 rounded-2xl shadow-xl border border-slate-200">
                     <Suspense fallback={null}>
-                    <HomeLoanCalculator defaultAmount={defaultLoanAmount} />
+                    <CalculatorCheckout calculator="home" context={{ currency: "INR", initialPrincipal: defaultLoanAmount }}>
+                      <HomeLoanCalculator defaultAmount={defaultLoanAmount} />
+                    </CalculatorCheckout>
                     </Suspense>
                 </div>
 

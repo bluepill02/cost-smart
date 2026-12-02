@@ -1,3 +1,4 @@
+import { CalculatorCheckout } from '@/components/monetization/CalculatorCheckout';
 import { Metadata } from 'next';
 import { Suspense } from 'react';
 import LoanCalculator from '@/components/calculators/loan/LoanCalculator';
@@ -50,13 +51,15 @@ export default function IndianEMICalculatorPage() {
             </div>
 
             <Suspense fallback={null}>
-            <LoanCalculator
-                currency="INR"
-                locale="en-IN"
-                defaultPrincipal={5000000}
-                defaultRate={8.5}
-                maxPrincipal={50000000}
-            />
+            <CalculatorCheckout calculator="emi">
+              <LoanCalculator
+                  currency="INR"
+                  locale="en-IN"
+                  defaultPrincipal={5000000}
+                  defaultRate={8.5}
+                  maxPrincipal={50000000}
+              />
+            </CalculatorCheckout>
             </Suspense>
 
 

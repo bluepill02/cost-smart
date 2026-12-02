@@ -1,3 +1,4 @@
+import { CalculatorCheckout } from '@/components/monetization/CalculatorCheckout';
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
@@ -69,7 +70,9 @@ export default async function SolarComparisonPage({ params }: { params: Promise<
 
                         <div className="bg-white p-6 rounded-2xl shadow-xl border border-slate-200">
                             <h3 className="font-bold text-lg mb-4 border-b pb-2">Calculate Your Solar Advantage</h3>
-                            <SolarForm cityData={cityData} />
+                            <CalculatorCheckout calculator="solar" context={{ city: cityData.slug ?? cityData.city_name, currency: cityData.country === "India" ? "INR" : "USD" }}>
+                              <SolarForm cityData={cityData} />
+                            </CalculatorCheckout>
                         </div>
                     </div>
 

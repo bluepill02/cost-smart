@@ -1,3 +1,4 @@
+import { CalculatorCheckout } from '@/components/monetization/CalculatorCheckout';
 import { Metadata } from 'next';
 import FDCalculator from '@/components/calculators/savings/FDCalculator';
 import { Badge } from '@/components/ui/badge';
@@ -47,7 +48,9 @@ export default function FDCalculatorPage() {
                 </p>
             </div>
 
-            <FDCalculator currency="INR" locale="en-IN" compoundingFrequency="quarterly" defaultPrincipal={100000} />
+            <CalculatorCheckout calculator="fd">
+              <FDCalculator currency="INR" locale="en-IN" compoundingFrequency="quarterly" defaultPrincipal={100000} />
+            </CalculatorCheckout>
 
 
             {/* Share row */}

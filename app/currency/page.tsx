@@ -1,3 +1,4 @@
+import { CalculatorCheckout } from '@/components/monetization/CalculatorCheckout';
 import { Metadata } from 'next';
 import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
 import CurrencyConverter from '@/components/calculators/currency/CurrencyConverter';
@@ -45,7 +46,9 @@ export default async function CurrencyPage() {
 
             <div className="grid lg:grid-cols-[2fr_1fr] gap-8">
                 <div>
-                    <CurrencyConverter initialRates={rates} />
+                    <CalculatorCheckout calculator="currency" currencies={[rates.base, ...Object.keys(rates.rates)].sort()}>
+                      <CurrencyConverter initialRates={rates} />
+                    </CalculatorCheckout>
                 </div>
 
                 <div className="space-y-6">

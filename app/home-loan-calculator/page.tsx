@@ -1,3 +1,4 @@
+import { CalculatorCheckout } from '@/components/monetization/CalculatorCheckout';
 import { Metadata } from 'next';
 import { Suspense } from 'react';
 import HomeLoanCalculator from '@/components/calculators/loan/HomeLoanCalculator';
@@ -47,13 +48,15 @@ export default function Page() {
       </div>
 
       <Suspense fallback={null}>
-      <HomeLoanCalculator
-        defaultAmount={5000000}
-        defaultRate={8.75}
-        defaultTenure={20}
-        currency="INR"
-        locale="en-IN"
-      />
+      <CalculatorCheckout calculator="home" context={{ currency: "INR", initialPrincipal: 5000000 }}>
+        <HomeLoanCalculator
+          defaultAmount={5000000}
+          defaultRate={8.75}
+          defaultTenure={20}
+          currency="INR"
+          locale="en-IN"
+        />
+      </CalculatorCheckout>
       </Suspense>
 
 

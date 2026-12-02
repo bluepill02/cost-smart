@@ -35,7 +35,7 @@ export function getFallbackRates(base: string = 'USD'): ExchangeRates {
     };
 }
 
-export async function getLatestRates(base: string = 'USD'): Promise<ExchangeRates | null> {
+export async function getLatestRates(base: string = 'USD', allowFallback = true): Promise<ExchangeRates | null> {
     try {
         const res = await fetch(`${API_BASE}/latest?from=${base}`, {
             next: { revalidate: 3600 } // Cache for 1 hour
@@ -48,7 +48,7 @@ export async function getLatestRates(base: string = 'USD'): Promise<ExchangeRate
         return res.json();
     } catch (error) {
         console.error("Currency API Error:", error);
-        return getFallbackRates(base);
+        return allowFallback ? getFallbackRates(base) : null;
     }
 }
 
