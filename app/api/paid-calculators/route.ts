@@ -1,7 +1,8 @@
 import { randomBytes } from 'node:crypto';
-import { kv } from '@vercel/kv';
+import { createClient } from '@vercel/kv';
 import { type CalculatorId, type Result, paidCalculators, payPerUseEnabled } from '@/lib/paid-calculators/catalog';
 import { checkoutConfigured, checkPayment, createPaymentLink } from '@/lib/paid-calculators/razorpay';
+import { getReceiptStoreConfig } from '@/lib/paid-calculators/receipt-store';
 import { calculatePaidResult } from '@/lib/paid-calculators/results';
 
 type Receipt = {
@@ -25,7 +26,8 @@ function key(token: string) {
 }
 
 export async function POST(request: Request) {
-  if (!checkoutConfigured()) {
+  const storeConfig = getReceiptStoreConfig();
+  if (!storeConfig || !checkoutConfigured()) {
     return reply({ error: 'Calculator checkout is currently unavailable.' }, 503);
   }
 
@@ -40,6 +42,7 @@ export async function POST(request: Request) {
   const calculator = body.calculator as CalculatorId;
 
   try {
+    const kv = createClient(storeConfig);
     if (body.receipt !== undefined) {
       if (typeof body.receipt !== 'string' || !/^[a-f0-9]{64}$/.test(body.receipt)) {
         return reply({ error: 'Invalid receipt.' }, 400);

@@ -1,10 +1,11 @@
 import { PRICE_PAISE } from './catalog';
+import { getReceiptStoreConfig } from './receipt-store';
 
 const KEY_ID = process.env.RAZORPAY_KEY_ID;
 const KEY_SECRET = process.env.RAZORPAY_KEY_SECRET;
 
 export function checkoutConfigured() {
-  return Boolean(KEY_ID && KEY_SECRET && process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN);
+  return Boolean(KEY_ID && KEY_SECRET && getReceiptStoreConfig());
 }
 
 type PaymentLink = {
