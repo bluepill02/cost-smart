@@ -1,5 +1,6 @@
 "use client";
 
+import { calculateHomeLoan } from '@/lib/calculator-math/calculateHomeLoan';
 import React, { useState, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Calculator, ArrowRight, TrendingDown, Share2, Check as CheckIcon } from 'lucide-react';
@@ -81,75 +82,7 @@ export default function HomeLoanCalculator({
     const [prepaymentAmount, setPrepaymentAmount] = useState<number>(10000); // Monthly extra
     const [prepaymentStartMonth, setPrepaymentStartMonth] = useState<number>(12); // Start after 1 year
 
-    const result = useMemo(() => {
-        const monthlyRate = interestRate / 12 / 100;
-        const totalMonths = tenureYears * 12;
-
-        // Standard EMI Formula: P * r * (1+r)^n / ((1+r)^n - 1)
-        const emi = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) / (Math.pow(1 + monthlyRate, totalMonths) - 1);
-
-        // Amortization Schedule
-        let balance = loanAmount;
-        let totalInterest = 0;
-        let totalInterestWithPrepayment = 0;
-        let monthsWithPrepayment = 0;
-
-        const data = [];
-        let balanceWithPrepayment = loanAmount;
-
-        for (let i = 1; i <= totalMonths; i++) {
-            // Standard Scenario (Reference)
-            if (balance > 0) {
-                const interest = balance * monthlyRate;
-                totalInterest += interest;
-                balance = balance + interest - emi;
-                if (balance < 0) balance = 0;
-            }
-
-            // Prepayment Scenario
-            if (balanceWithPrepayment > 0) {
-                const interest = balanceWithPrepayment * monthlyRate;
-                totalInterestWithPrepayment += interest;
-
-                let payment = emi;
-                // Add prepayment if enabled and within timeframe
-                if (enablePrepayment && i >= prepaymentStartMonth) {
-                    payment += prepaymentAmount;
-                }
-
-                // Don't overpay
-                if (payment > balanceWithPrepayment + interest) {
-                    payment = balanceWithPrepayment + interest;
-                }
-
-                balanceWithPrepayment = balanceWithPrepayment + interest - payment;
-                if (balanceWithPrepayment < 0) balanceWithPrepayment = 0;
-                monthsWithPrepayment = i;
-            }
-
-            if (i % 12 === 0 || i === 1) { // Add data point every year
-                data.push({
-                    year: Math.ceil(i / 12),
-                    balance: Math.round(balance),
-                    balanceWithPrepayment: Math.round(balanceWithPrepayment)
-                });
-            }
-        }
-
-        const savedInterest = totalInterest - totalInterestWithPrepayment;
-        const savedMonths = totalMonths - monthsWithPrepayment;
-
-        return {
-            emi,
-            totalInterest,
-            totalAmount: loanAmount + totalInterest,
-            totalInterestWithPrepayment,
-            monthsWithPrepayment,
-            savedInterest,
-            savedMonths,
-            data
-        };
-    }, [loanAmount, interestRate, tenureYears, enablePrepayment, prepaymentAmount, prepaymentStartMonth]);
+    const result = useMemo(() => calculateHomeLoan(loanAmount, interestRate, tenureYears, enablePrepayment, prepaymentAmount, prepaymentStartMonth), [loanAmount, interestRate, tenureYears, enablePrepayment, prepaymentAmount, prepaymentStartMonth]);
 
     return (
         <div className="grid lg:grid-cols-[1.5fr_1fr] gap-8">

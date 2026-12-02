@@ -1,3 +1,4 @@
+import { CalculatorCheckout } from '@/components/monetization/CalculatorCheckout';
 import { Metadata } from 'next';
 import IndiaTaxCalculator from '@/components/calculators/tax/IndiaTaxCalculator';
 import GSTCalculator from '@/components/calculators/tax/GSTCalculator';
@@ -54,7 +55,9 @@ export default function Page() {
                     <div className="flex justify-between items-center mb-4">
                         <h2 className="text-2xl font-bold text-slate-800">Personal Income Tax (FY 24-25)</h2>
                     </div>
-                    <IndiaTaxCalculator />
+                    <CalculatorCheckout calculator="tax">
+                      <IndiaTaxCalculator />
+                    </CalculatorCheckout>
                 </div>
             </TabsContent>
 

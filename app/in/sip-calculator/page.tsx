@@ -1,3 +1,4 @@
+import { CalculatorCheckout } from '@/components/monetization/CalculatorCheckout';
 import { Metadata } from 'next';
 import { Suspense } from 'react';
 import InvestmentCalculator from '@/components/calculators/investment/InvestmentCalculator';
@@ -52,14 +53,16 @@ export default function SIPCalculatorPage() {
             </div>
 
             <Suspense fallback={null}>
-            <InvestmentCalculator
-                currency="INR"
-                locale="en-IN"
-                mode="SIP"
-                defaultMonthly={5000}
-                defaultInitial={0}
-                defaultRate={12}
-            />
+            <CalculatorCheckout calculator="sip">
+              <InvestmentCalculator
+                  currency="INR"
+                  locale="en-IN"
+                  mode="SIP"
+                  defaultMonthly={5000}
+                  defaultInitial={0}
+                  defaultRate={12}
+              />
+            </CalculatorCheckout>
             </Suspense>
 
 

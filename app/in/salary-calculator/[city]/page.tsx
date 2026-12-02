@@ -1,3 +1,4 @@
+import { CalculatorCheckout } from '@/components/monetization/CalculatorCheckout';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -190,11 +191,13 @@ export default async function CitySalaryPage({ params }: PageProps) {
               </div>
 
               {/* Calculator */}
-              <SalaryCalculator 
-                currency="INR"
-                locale="en-IN"
-                mode="India"
-              />
+              <CalculatorCheckout calculator="salary">
+                <SalaryCalculator
+                  currency="INR"
+                  locale="en-IN"
+                  mode="India"
+                />
+              </CalculatorCheckout>
             </div>
 
             {/* Sidebar */}

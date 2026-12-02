@@ -1,3 +1,4 @@
+import { payPerUseEnabled, PRICE_LABEL } from '@/lib/paid-calculators/catalog';
 
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -39,6 +40,7 @@ export default async function SolarLandingPage() {
 
             <div className="text-center mb-12">
                 <h1 className="text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">Select Your City</h1>
+                {payPerUseEnabled() && <p className="mt-2 font-semibold text-teal-800">{PRICE_LABEL} per city estimate</p>}
                 <p className="text-lg text-slate-600 max-w-2xl mx-auto">
                     Calculate your exact solar ROI based on local irradiance, electricity rates, and subsidies.
                     We cover major cities in the USA and India.

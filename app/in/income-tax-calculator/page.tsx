@@ -1,3 +1,4 @@
+import { CalculatorCheckout } from '@/components/monetization/CalculatorCheckout';
 import { Metadata } from 'next';
 import IndiaTaxCalculator from '@/components/calculators/tax/IndiaTaxCalculator';
 import { Badge } from '@/components/ui/badge';
@@ -45,7 +46,9 @@ export default function TaxCalculatorPage() {
                 </p>
             </div>
 
-            <IndiaTaxCalculator />
+            <CalculatorCheckout calculator="tax">
+              <IndiaTaxCalculator />
+            </CalculatorCheckout>
 
 
             {/* Share row */}

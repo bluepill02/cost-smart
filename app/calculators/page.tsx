@@ -1,3 +1,4 @@
+import { paidCalculatorPaths, payPerUseEnabled, PRICE_LABEL } from '@/lib/paid-calculators/catalog';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import {
@@ -10,12 +11,12 @@ import { CANONICAL_DOMAIN } from '@/lib/seo-utils';
 
 
 export const metadata: Metadata = {
-  title: 'All Financial Calculators - Free Online Tools | CostSmart',
+  title: payPerUseEnabled() ? 'All Financial Calculators | CostSmart' : 'All Financial Calculators - Free Online Tools | CostSmart',
   description:
-    'Browse all 30+ free financial calculators: EMI, SIP, income tax, salary, solar ROI, loan, FD, GST, profit margin, and more. No signup required.',
+    payPerUseEnabled() ? 'Browse free and pay-per-use financial calculators. No signup required.' : 'Browse all 30+ free financial calculators: EMI, SIP, income tax, salary, solar ROI, loan, FD, GST, profit margin, and more. No signup required.',
   openGraph: {
-    title: 'All Free Financial Calculators | CostSmart',
-    description: 'Browse all 35+ free financial calculators: EMI, SIP, income tax, salary, PPF, FD, GST, retirement, property, solar ROI, and more — all India-focused.',
+    title: payPerUseEnabled() ? 'All Financial Calculators | CostSmart' : 'All Free Financial Calculators | CostSmart',
+    description: payPerUseEnabled() ? 'Browse free and pay-per-use financial calculators.' : 'Browse all 35+ free financial calculators: EMI, SIP, income tax, salary, PPF, FD, GST, retirement, property, solar ROI, and more — all India-focused.',
     url: `${CANONICAL_DOMAIN}/calculators`,
     type: 'website',
   },
@@ -184,13 +185,13 @@ export default function AllCalculatorsPage() {
         <div className="container mx-auto max-w-4xl text-center">
           <div className="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/30 rounded-full px-4 py-1.5 text-emerald-300 text-sm font-medium mb-4">
             <Calculator className="w-4 h-4" />
-            {totalCount}+ Free Calculators
+            {totalCount}+ {payPerUseEnabled() ? 'Calculators' : 'Free Calculators'}
           </div>
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
             All Financial Calculators
           </h1>
           <p className="text-xl text-slate-300 max-w-2xl mx-auto">
-            Every calculator you need to make smarter money decisions — completely free, no signup required.
+            {payPerUseEnabled() ? 'Browse free and pay-per-use calculators. No signup required.' : 'Every calculator you need to make smarter money decisions — completely free, no signup required.'}
           </p>
         </div>
       </section>
@@ -252,7 +253,7 @@ export default function AllCalculatorsPage() {
                       </div>
                       <div className="text-sm text-slate-500 leading-snug">{tool.desc}</div>
                       <div className="flex items-center gap-1 text-xs font-semibold text-emerald-600 group-hover:gap-2 transition-all mt-auto">
-                        Open calculator <ArrowRight className="w-3 h-3" />
+                        {payPerUseEnabled() && paidCalculatorPaths.has(tool.href) ? PRICE_LABEL + ' per result' : 'Open calculator'} <ArrowRight className="w-3 h-3" />
                       </div>
                     </Link>
                   ))}

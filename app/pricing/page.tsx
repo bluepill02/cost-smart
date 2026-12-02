@@ -1,3 +1,4 @@
+import { payPerUseEnabled, PRICE_LABEL } from '@/lib/paid-calculators/catalog';
 import { Metadata } from 'next';
 import { SupportCostSmart } from '@/components/monetization/SupportCostSmart';
 import PricingCard from '@/components/premium/PricingCard';
@@ -35,15 +36,15 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What payment methods do you accept?',
-    a: 'We accept payments through PayPal, which supports credit cards, debit cards, and PayPal balance.',
+    a: payPerUseEnabled() ? 'Calculator payments are handled by Razorpay. Pro subscriptions are handled by PayPal.' : 'We accept payments through PayPal, which supports credit cards, debit cards, and PayPal balance.',
   },
   {
     q: 'Will I lose access to free features?',
-    a: 'Never. All free features remain available to everyone. Pro simply adds premium capabilities on top of the free tier.',
+    a: payPerUseEnabled() ? `The other calculators are free. The eight Popular calculators cost ${PRICE_LABEL} per result for everyone, including Pro subscribers.` : 'All free features remain available to everyone. Pro adds premium capabilities on top of the free tier.',
   },
   {
     q: 'How do PDF exports work?',
-    a: 'After upgrading, a "Download PDF" button appears on every calculator. It generates a professional report with your inputs, results, charts, and recommendations.',
+    a: payPerUseEnabled() ? 'Pro enables PDF export on supported calculators. Paid calculator results can be reopened with their receipt code.' : 'After upgrading, a "Download PDF" button appears on every calculator. It generates a professional report with your inputs, results, charts, and recommendations.',
   },
 ];
 
@@ -69,8 +70,7 @@ export default function PricingPage() {
             Advanced Tools, If You Need Them
           </h1>
           <p className="text-lg text-slate-400 max-w-2xl mx-auto">
-            All calculators are free forever. Upgrade to Pro for premium exports,
-            and advanced AI-powered financial advice.
+            {payPerUseEnabled() ? `Eight Popular calculators cost ${PRICE_LABEL} per result. Choose Pro for premium exports and AI-powered financial tools.` : 'All calculators are free forever. Upgrade to Pro for premium exports and advanced AI-powered financial advice.'}
           </p>
           <p className="text-sm text-emerald-300 mt-3">
             Annual saves ${annualSavings} vs monthly billing.
@@ -85,7 +85,7 @@ export default function PricingPage() {
             planName={free.name}
             price={free.price}
             interval={free.interval}
-            features={free.features}
+            features={payPerUseEnabled() ? ['Free calculators', ...free.features.slice(1)] : free.features}
             ctaText="Current Plan"
             ctaHref="/calculators"
           />
@@ -152,7 +152,8 @@ export default function PricingPage() {
             </thead>
             <tbody>
               {[
-                ['30+ Financial Calculators', true, true],
+                ['Free Financial Calculators', true, true],
+                ...(payPerUseEnabled() ? [['Eight Popular calculators', PRICE_LABEL + '/result', PRICE_LABEL + '/result']] : []),
                 ['Shareable Result Links', true, true],
                 ['Mobile-Optimized', true, true],
                 ['PDF Report Exports', false, true],

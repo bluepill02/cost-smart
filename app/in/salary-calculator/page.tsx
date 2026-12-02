@@ -1,3 +1,4 @@
+import { CalculatorCheckout } from '@/components/monetization/CalculatorCheckout';
 import { Metadata } from 'next';
 import SalaryCalculator from '@/components/calculators/income/SalaryCalculator';
 import { Badge } from '@/components/ui/badge';
@@ -38,7 +39,9 @@ export default function IndianSalaryCalculatorPage() {
                 </p>
             </div>
 
-            <SalaryCalculator currency="INR" locale="en-IN" mode="India" />
+            <CalculatorCheckout calculator="salary">
+              <SalaryCalculator currency="INR" locale="en-IN" mode="India" />
+            </CalculatorCheckout>
 
             <div className="mt-16 grid md:grid-cols-[2fr_1fr] gap-8">
                 <div className="prose max-w-none text-slate-600 bg-white p-8 rounded-2xl border border-slate-100 shadow-sm">

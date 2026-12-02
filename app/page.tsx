@@ -1,3 +1,4 @@
+import { paidCalculatorPaths, payPerUseEnabled, PRICE_LABEL } from '@/lib/paid-calculators/catalog';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import {
@@ -14,14 +15,14 @@ import { CANONICAL_DOMAIN, getCalculatorSchema } from '@/lib/seo-utils';
 import JsonLd from '@/components/seo/JsonLd';
 
 export const metadata: Metadata = {
-  title: 'CostSmart | Free Financial Calculators — EMI, SIP, Tax & More',
+  title: payPerUseEnabled() ? 'CostSmart | Financial Calculators — EMI, SIP, Tax & More' : 'CostSmart | Free Financial Calculators — EMI, SIP, Tax & More',
   description:
-    'Free online financial calculators for loans, EMI, SIP, taxes, solar ROI, salary, and 35+ more tools. India-focused. No signup. Make smarter money decisions.',
+    payPerUseEnabled() ? 'Free and pay-per-use financial calculators for loans, EMI, SIP, taxes, solar ROI, salary, and more. No signup required.' : 'Free online financial calculators for loans, EMI, SIP, taxes, solar ROI, salary, and 35+ more tools. India-focused. No signup. Make smarter money decisions.',
   alternates: { canonical: '/' },
   keywords: ['financial calculator', 'EMI calculator', 'SIP calculator', 'income tax calculator', 'loan calculator', 'free calculators online'],
   openGraph: {
-    title: 'CostSmart | Free Financial Calculators — EMI, SIP, Tax & More',
-    description: 'Free online financial calculators for loans, EMI, SIP, taxes, solar ROI, salary, and 35+ more tools. India-focused. No signup. Make smarter money decisions.',
+    title: payPerUseEnabled() ? 'CostSmart | Financial Calculators — EMI, SIP, Tax & More' : 'CostSmart | Free Financial Calculators — EMI, SIP, Tax & More',
+    description: payPerUseEnabled() ? 'Free and pay-per-use financial calculators for loans, EMI, SIP, taxes, solar ROI, salary, and more. No signup required.' : 'Free online financial calculators for loans, EMI, SIP, taxes, solar ROI, salary, and 35+ more tools. India-focused. No signup. Make smarter money decisions.',
     url: CANONICAL_DOMAIN,
     type: 'website',
   },
@@ -151,7 +152,7 @@ export default function HomePage() {
     '@type': 'WebSite',
     name: 'CostSmart',
     url: CANONICAL_DOMAIN,
-    description: 'Free online financial calculators for loans, EMI, SIP, taxes, solar ROI, salary, and 35+ more tools.',
+    description: payPerUseEnabled() ? 'Free and pay-per-use financial calculators for loans, EMI, SIP, taxes, solar ROI, and salary.' : 'Free online financial calculators for loans, EMI, SIP, taxes, solar ROI, salary, and 35+ more tools.',
     potentialAction: {
       '@type': 'SearchAction',
       target: {
@@ -164,7 +165,7 @@ export default function HomePage() {
 
   const calculatorSchema = getCalculatorSchema(
     'CostSmart Financial Calculators',
-    '35+ free financial calculators for loans, EMI, SIP, taxes, solar ROI, salary, and more.',
+    payPerUseEnabled() ? '35+ calculators for loans, EMI, SIP, taxes, solar ROI, salary, and more.' : '35+ free financial calculators for loans, EMI, SIP, taxes, solar ROI, salary, and more.',
     '/'
   );
 
@@ -202,7 +203,7 @@ export default function HomePage() {
               {/* Badge */}
               <div className="inline-flex items-center gap-2 bg-[#00D4AA]/10 border border-[#00D4AA]/25 rounded-full px-4 py-1.5 text-[#00D4AA] text-sm font-semibold mb-6">
                 <Zap className="w-3.5 h-3.5" />
-                35+ Free Financial Calculators · No Signup
+                {payPerUseEnabled() ? '35+ Financial Calculators · No Signup' : '35+ Free Financial Calculators · No Signup'}
               </div>
 
               {/* H1 */}
@@ -220,7 +221,7 @@ export default function HomePage() {
               <p className="text-lg text-white/55 max-w-lg mx-auto lg:mx-0 mb-8 leading-relaxed">
                 Stop wondering where your money goes. Start telling it where to go.
                 EMI, SIP, income tax, home loan, solar ROI — every financial calculation
-                you need. Free, instant, and privacy-first.
+                you need. {payPerUseEnabled() ? 'No signup required.' : 'Free, instant, and privacy-first.'}
               </p>
 
               {/* Hero Search */}
@@ -268,7 +269,7 @@ export default function HomePage() {
                   className={`flex items-center gap-2 ${tool.color} rounded-xl px-3 py-2 text-sm font-semibold hover:opacity-80 transition-opacity flex-shrink-0`}
                 >
                   <Icon className="w-4 h-4" />
-                  {tool.name}
+                  {tool.name}{payPerUseEnabled() && paidCalculatorPaths.has(tool.href) && <span className="ml-1">{PRICE_LABEL}/result</span>}
                 </Link>
               );
             })}
@@ -455,7 +456,7 @@ export default function HomePage() {
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
             {[
-              { number: '35+', label: 'Free Calculators', icon: Calculator },
+              { number: '35+', label: payPerUseEnabled() ? 'Calculators' : 'Free Calculators', icon: Calculator },
               { number: 'RBI', label: 'Verified Data', icon: Shield },
               { number: '100%', label: 'Privacy First', icon: FileText },
               { number: '₹ $', label: 'India & Global', icon: Globe },
@@ -478,7 +479,7 @@ export default function HomePage() {
       <section className="bg-[#0A0F1E] py-16 px-4">
         <div className="container mx-auto max-w-3xl text-center">
           <h2 className="text-2xl font-black text-white mb-3 tracking-tight">
-            All 35+ Calculators. Free. Forever.
+            {payPerUseEnabled() ? 'Explore All 35+ Calculators' : 'All 35+ Calculators. Free. Forever.'}
           </h2>
           <p className="text-white/45 mb-8 text-sm">
             From salary breakdowns to solar payback — we have the right tool for every financial question.
