@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { SupportCostSmart } from '@/components/monetization/SupportCostSmart';
 import PricingCard from '@/components/premium/PricingCard';
 import { PREMIUM_CONFIG } from '@/lib/premium-config';
 import { Sparkles, ShieldCheck, CreditCard, HelpCircle } from 'lucide-react';
@@ -107,6 +108,8 @@ export default function PricingPage() {
           />
         </div>
       </section>
+
+      <SupportCostSmart placement="pricing" />
 
       {/* Trust Indicators */}
       <section className="container mx-auto px-4 max-w-4xl mt-12">
