@@ -35,3 +35,11 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 # cost-smart
+
+## Optional Razorpay support payments
+
+Create a reusable [Razorpay Payment Page](https://razorpay.com/payment-pages/) in the CostSmart merchant dashboard for voluntary, one-time support. Start with a sandbox page and let visitors choose the amount if the page template supports it. Confirm the merchant name, currency, payment terms, and success screen before using a live page. Set `RAZORPAY_SUPPORT_PAGE_URL` to its public HTTPS URL (`pages.razorpay.com` or `rzp.io`) and redeploy. Clearing the variable and redeploying removes the offer.
+
+The offer appears below the four Everyday Decisions calculators and the pricing plans. Razorpay hosts checkout and records payments. The support payment does not provide a Pro entitlement. CostSmart sends no calculator inputs to Razorpay.
+
+For the pilot, compare calculator-page engagement and return visits with a pre-launch baseline. In GA, `support_checkout_click` measures outbound interest among consenting visitors, with the placement recorded as the event label. Use the Razorpay dashboard for successful payments and refunds. Keep the offer limited to these placements until the engagement and payment data justify expanding it.

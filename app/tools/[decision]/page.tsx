@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { SupportCostSmart } from '@/components/monetization/SupportCostSmart';
 import JsonLd from '@/components/seo/JsonLd';
 import { DECISION_CALCULATORS } from '@/lib/decision-calculators';
 import { getCalculatorSchema } from '@/lib/seo-utils';
@@ -46,6 +47,7 @@ export default async function DecisionCalculatorPage({ params }: Props) {
         <p className="mt-4 text-sm text-slate-600">Free to use. Your figures are calculated in this browser.</p>
       </header>
       <DecisionForm decision={tool.slug} />
+      <SupportCostSmart placement="calculator" />
       <section className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8" aria-labelledby="decision-method">
         <h2 id="decision-method" className="text-xl font-bold text-slate-950">How the calculation works</h2>
         <p className="mt-3 max-w-3xl leading-relaxed text-slate-700">{tool.method}</p>
